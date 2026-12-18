@@ -27,8 +27,11 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (5f8e1097), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (b89d83dc), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A conversation is no longer named after a tool call when a model answers the naming request with one.</li>
+      <li>In the debugger, a long value stays on its own line instead of running over the variable below.</li>
+      <li>Breakpoints are kept with the project and come back when it is opened again, with their conditions.</li>
       <li>Debugging a Python file by itself now runs from the project folder and can import the project&#39;s own packages.</li>
       <li>A file whose typing is undone back to what is saved no longer shows as unsaved, and closes without asking.</li>
       <li>A note about a model whose experts stay on the processor no longer shows stray asterisks.</li>
