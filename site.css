@@ -46,9 +46,8 @@ section[id]{scroll-margin-top:6rem}
 .pill:hover{background:var(--ink);color:var(--night)}
 
 /* ---- hero: the words, and the spire */
-.hero{position:relative;height:100vh;min-height:40rem;max-height:70rem;display:flex;align-items:center;overflow:hidden}
+.hero{position:relative;padding:11rem 0 1rem;display:flex;align-items:center}
 #spire{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--night));pointer-events:none}
 .hero-text{position:relative;z-index:1;width:var(--page);margin-inline:auto;pointer-events:none}
 .hero-text > *{pointer-events:auto}
 .kicker{font:400 .82rem var(--mono);color:var(--soft);letter-spacing:.02em}
@@ -211,8 +210,6 @@ header.top.wrap{width:auto;margin:0}
 
 @media (max-width:1000px){
   .top nav{display:none}
-  .hero{align-items:flex-end;padding-bottom:3.5rem}
-  .hero::after{height:62%;background:linear-gradient(transparent,var(--night) 38%)}
   .hint{display:none}
   .w-body{grid-template-columns:minmax(0,1fr) 15rem;height:24rem}.w-tree{display:none}
   .turn{grid-template-columns:1fr;gap:0}.turn-stage{position:sticky;top:4.2rem;order:-1;margin-top:2rem;z-index:2}
@@ -226,7 +223,7 @@ header.top.wrap{width:auto;margin:0}
 }
 @media (max-width:640px){
   body{font-size:1rem}
-  .hero{align-items:flex-end;padding-bottom:4rem}
+  .hero{padding-top:7rem}
   .hint{display:none}
   .w-body,.turn-stage .w-body{grid-template-columns:1fr;height:auto}
   .w-code{height:11rem}.w-agent{border-left:0;border-top:1px solid var(--line);height:13rem}
