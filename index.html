@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spire: your own model, working in your own editor</title>
 <meta name="description" content="Spire is a code editor with an agent built in. The agent runs on your own graphics card, reads your project, makes the change, runs the tests, and shows you each step.">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#1b1740">
 <meta property="og:title" content="Spire: your own model, working in your own editor">
 <meta property="og:description" content="A code editor whose agent runs on your own graphics card and shows you every step it takes.">
 <meta property="og:type" content="website">
@@ -15,188 +15,131 @@
 <link rel="icon" href="img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/bricolage-grotesque-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="stylesheet" href="site.css">
-<!--
-  The download is switched off until the owner opens it; a contact address goes in the footer when there is one.
-  Nothing on this page claims a thing Spire does not do: the sessions and figures are from real runs.
--->
+<!-- The download is switched off until the owner opens it. Nothing here claims a thing Spire does not do. -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
+<body class="loading">
 
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="loader-line" id="loader-line">Your model</p>
+  <p class="loader-count"><span id="loader-count">0</span>%</p>
+  <i class="loader-bar" id="loader-bar"></i>
+</div>
+
+<a class="skip" href="#turn">Skip to the page</a>
 <header class="top">
-  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="24" height="24">Spire</a>
+  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="26" height="26">Spire</a>
   <nav aria-label="On this site">
     <a href="#turn">A turn</a>
-    <a href="#scenes">Scenes</a>
     <a href="#control">Control</a>
+    <a href="#get">Get Spire</a>
   </nav>
-  <a class="pill" href="#get">Get Spire</a>
 </header>
 
 <main id="main">
-
-  <section class="hero">
-    <div class="hero-text">
-      <p class="kicker">A code editor with its own agent. For Windows.</p>
-      <h1><span class="line">Your model.</span><span class="line">Your machine.</span><span class="line dim">Your editor.</span></h1>
-      <p class="lede">Spire runs an AI agent on your own graphics card. It reads your project, makes the change, runs the tests, and shows you every step. Nothing leaves your machine unless you send it.</p>
-      <div class="acts">
-        <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
-        <a class="button ghost" href="#show">Watch it work</a>
-      </div>
+  <section class="world" id="top" aria-label="Spire, as a small world you can click around">
+    <canvas id="world"></canvas>
+    <div class="world-words">
+      <h1><span>Your model.</span><span>Your machine.</span><span>Your editor.</span></h1>
+      <p>Spire is a code editor with its own AI agent, running on your graphics card. This is everything in it.</p>
     </div>
+    <p class="world-hint"><i></i>Click anything to see what it does</p>
+    <a class="world-down" href="#turn">Scroll<i></i></a>
+
+    <aside class="detail" id="detail" aria-live="polite" hidden>
+      <button type="button" class="detail-close" id="detail-close" aria-label="Back to the whole machine">×</button>
+      <p class="corner">Part of Spire</p>
+      <h2 id="detail-name"></h2>
+      <p class="detail-say" id="detail-say"></p>
+      <ul class="detail-tiles" id="detail-tiles"></ul>
+      <div class="detail-acts">
+        <button type="button" class="button ghost" id="detail-back">Back to the machine</button>
+        <a class="button" href="#turn">See it in a turn</a>
+      </div>
+    </aside>
   </section>
 
-  <section class="show" id="show">
-    <h2>This is a real session.</h2>
-    <p class="soft">Three of them, shortened. The window is drawn in your browser; the steps are the ones Spire showed.</p>
+  <section class="chapter violet" id="turn">
+    <p class="corner"><span>About a turn</span><span>Chapter 01</span></p>
+    <h2 class="giant"><span>It reads.</span><span>It writes.</span><span>It proves it.</span></h2>
+    <div class="chapter-cols">
+      <p>Ask in your own words. Spire maps the project, reads what matters, makes the change, runs your tests, and says what it did and what it did not.</p>
+      <p>Below are three real sessions, shortened. The window is drawn in your browser; the steps are the ones Spire showed.</p>
+    </div>
     <div class="reels">
       <button type="button" data-reel="feature" aria-pressed="true">Add a feature, with its test</button>
       <button type="button" data-reel="rework" aria-pressed="false">Rework what is already there</button>
       <button type="button" data-reel="refused" aria-pressed="false">Reach further than it may</button>
     </div>
-    <div class="stage" id="stage">
-      <div class="window" id="hero-window" data-window>
+    <div class="sheet">
+      <div class="window" id="hero-window">
         <div class="w-title" aria-hidden="true">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="proj">shop</span>
-          <span class="tab on">Files</span><span class="tab">Search</span><span class="tab">Git</span><span class="tab">Review</span><span class="tab">Problems</span><span class="tab">Terminal</span><span class="tab">Debug</span><span class="tab on">Agent</span>
+          <span class="lights"><i></i><i></i><i></i></span><span class="proj">shop</span>
+          <span class="tab on">Files</span><span class="tab">Search</span><span class="tab">Git</span><span class="tab">Review</span><span class="tab">Terminal</span><span class="tab">Debug</span><span class="tab on">Agent</span>
         </div>
         <div class="w-body" aria-hidden="true">
           <div class="w-tree"></div>
           <div class="w-code"></div>
-          <div class="w-agent">
-            <h3>Agent</h3>
-            <div class="w-log"></div>
-            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, local</span></div>
-          </div>
+          <div class="w-agent"><h3>Agent</h3><div class="w-log"></div><div class="w-box"><span class="chip">Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, local</span></div></div>
         </div>
-        <div class="w-status" aria-hidden="true">
-          <span class="path">shop/cart.py</span>
-          <span class="grow"></span>
-          <span class="hide-s">master</span><span class="hide-s">UTF-8</span><span class="hide-s">Spaces: 4</span>
-        </div>
+        <div class="w-status" aria-hidden="true"><span class="path">shop/cart.py</span><span class="grow"></span><span>master</span><span>UTF-8</span></div>
       </div>
     </div>
     <p class="sr">In the first session Spire was asked to add a discount code with a test. It mapped the project, read three files, edited two, ran the tests and reported five passing. In the second it was told the grass animation was terrible; it read the code, planned, rewrote one file, edited another, and said plainly that nothing had been run. In the third it tried a Roblox Studio tool while only allowed to change files; the call was refused with the reason, and it said so instead of working around it.</p>
   </section>
 
-  <section class="strip" aria-label="In short">
-    <div><b>0</b><span>bytes of your code sent anywhere, on a local model</span></div>
-    <div><b>1</b><span>window: editor, terminal, git, debugger and agent</span></div>
-    <div><b>3</b><span>levels of reach, and only you raise them</span></div>
-    <div><b>18&thinsp;MB</b><span>installer, no administrator rights</span></div>
-  </section>
-
-  <section class="turn" id="turn">
-    <div class="turn-text">
-      <h2>One turn, from the ask to the proof.</h2>
-      <p class="soft">Scroll through a real session. The window on the right is the same one you would be looking at.</p>
-      <ol class="chapters">
-        <li data-chapter="0"><h3>You ask, in your own words</h3><p>“Add a discount code SAVE10 that takes 10% off the cart total, with a test for it.” No template, no special syntax. The session starts at <em>Edit files</em>: it may change the project and nothing outside it.</p></li>
-        <li data-chapter="1"><h3>It reads before it writes</h3><p>A map of the project first, then the three files that matter. You see each one named as it is opened, so you always know what the model has actually looked at.</p></li>
-        <li data-chapter="2"><h3>The change lands as a diff</h3><p>Six new lines in <code>shop/cart.py</code>, marked in the gutter the moment they are written. One step of undo takes back everything the turn changed.</p></li>
-        <li data-chapter="3"><h3>The test is written, then run</h3><p>Sixteen lines of test, and the project's own suite is run on your machine. The answer waits for the result; a failure goes back to the model, not to you.</p></li>
-        <li data-chapter="4"><h3>It says what it did, and what it did not</h3><p>Five passed. Two files changed, with the line counts. When Spire could not check something, that is said in the same place and just as plainly.</p></li>
-      </ol>
-    </div>
-    <div class="turn-stage">
-      <div class="window" id="turn-window" data-window>
-        <div class="w-title" aria-hidden="true">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="proj">shop</span>
-          <span class="tab on">Files</span><span class="tab">Git</span><span class="tab">Terminal</span><span class="tab on">Agent</span>
+  <section class="chapter ivory" id="control">
+    <p class="corner"><span>About control</span><span>Chapter 02</span></p>
+    <h2 class="giant"><span>You hold</span><span>the reins.</span></h2>
+    <div class="control-cols">
+      <div>
+        <p class="lead">Every session runs at one level, chosen beside the message box. Spire never raises its own. Try them.</p>
+        <div class="dial" role="group" aria-label="What the agent may do">
+          <button type="button" data-reach="0" aria-pressed="false">Look</button>
+          <button type="button" data-reach="1" aria-pressed="true">Edit files</button>
+          <button type="button" data-reach="2" aria-pressed="false">Run commands</button>
         </div>
-        <div class="w-body" aria-hidden="true">
-          <div class="w-tree"></div>
-          <div class="w-code"></div>
-          <div class="w-agent">
-            <h3>Agent</h3>
-            <div class="w-log"></div>
-            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">35B, local</span></div>
-          </div>
-        </div>
-        <div class="w-status" aria-hidden="true"><span class="path">shop/cart.py</span><span class="grow"></span><span class="step-of">step 1 of 5</span></div>
+        <p class="reach-says" id="reach-says"></p>
+      </div>
+      <div class="reach-board" aria-hidden="true">
+        <ul id="reach-tools">
+          <li data-needs="0">read_file</li><li data-needs="0">search</li><li data-needs="0">project_map</li><li data-needs="0">find_references</li>
+          <li data-needs="1">edit_file</li><li data-needs="1">write_file</li><li data-needs="1">move_file</li><li data-needs="1">rename_symbol</li>
+          <li data-needs="2">run_tests</li><li data-needs="2">run_command</li><li data-needs="2">preview</li><li data-needs="2">tool servers</li>
+        </ul>
+        <blockquote>`roblox-studio__list_roblox_studios` was not run: this session is set to read and change files, but not run commands. Do the work with the tools that are allowed, or ask the person to raise what this session may do.</blockquote>
+        <p class="small">What a model is told when it reaches past its level, word for word.</p>
       </div>
     </div>
   </section>
 
-  <section class="scenes" id="scenes">
-    <h2>Three scenes behind your code.</h2>
-    <p class="soft">Spire can draw one of these behind the editor while you work, or nothing at all. They part around your pointer.</p>
-    <div class="scene-cards">
-      <figure><canvas data-mini="tokyo-rain" width="480" height="300" aria-hidden="true"></canvas><span><b>Tokyo Rain</b>Neon on wet glass, and a skyline that never sleeps.</span></figure>
-      <figure><canvas data-mini="nexus" width="480" height="300" aria-hidden="true"></canvas><span><b>Nexus</b>A quiet network, with a signal crossing it now and then.</span></figure>
-      <figure><canvas data-mini="code-rain" width="480" height="300" aria-hidden="true"></canvas><span><b>Code Rain</b>Falling glyphs, for the days you want the cliché.</span></figure>
-    </div>
-      </section>
-
-  <section class="editor" id="editor">
-    <h2>A whole editor. The agent uses the same tools you do.</h2>
-    <div class="grid">
-      <article class="wide"><h3>Language servers</h3><p>Errors as you type, go to definition, find references, rename across the project. The agent reads the same diagnostics you see.</p><pre aria-hidden="true"><span class="ln">12</span>  total = <span class="err">line_totl</span>(price, qty)
-<span class="ln">  </span>          <span class="hint-c">^ did you mean line_total?</span></pre></article>
-      <article><h3>Git, with a review first</h3><p>Stage, commit, history, and a reading of the diff before it goes in.</p><pre aria-hidden="true"><span class="add">+7</span> shop/cart.py
-<span class="add">+16</span> tests/test_cart.py</pre></article>
-      <article><h3>Terminals and a debugger</h3><p>As many terminals as you open, breakpoints, stepping, variables.</p><pre aria-hidden="true">$ pytest -q
-<span class="okc">5 passed</span> in 0.04s</pre></article>
-      <article><h3>Plan first</h3><p>Ask for the plan before a single file changes, then approve it.</p><pre aria-hidden="true"><span class="okc">[x]</span> read cart.py
-[ ] add CODES
-[ ] write the test</pre></article>
-      <article><h3>Skills and tool servers</h3><p>Project skills are followed to the letter. Other programs, Blender and Roblox Studio among them, plug in as tools.</p></article>
-      <article><h3>Memory you can read</h3><p>What Spire keeps between conversations is plain text in a folder, off until you turn it on.</p></article>
-      <article class="wide"><h3>Any model, yours or a service's</h3><p>Any GGUF file that llama.cpp can load, with its template and settings read from the file. Or your own key for Anthropic, Google, or any OpenAI-compatible server. Spire shows what fits your card, and what it costs in speed, before it loads anything.</p></article>
-    </div>
-  </section>
-
-  <section class="control" id="control">
-    <div>
-      <h2>You decide how far it reaches.</h2>
-      <p class="soft">Every session runs at one level, chosen beside the message box. Spire never raises its own. Try them.</p>
-      <div class="dial" role="group" aria-label="What the agent may do">
-        <button type="button" data-reach="0" aria-pressed="false">Look</button>
-        <button type="button" data-reach="1" aria-pressed="true">Edit files</button>
-        <button type="button" data-reach="2" aria-pressed="false">Run commands</button>
-      </div>
-      <p class="reach-says" id="reach-says">Edit, move and delete inside the project. Every change shows in a diff. This is where Spire starts.</p>
-    </div>
-    <div class="reach-board" aria-hidden="true">
-      <ul id="reach-tools">
-        <li data-needs="0">read_file</li><li data-needs="0">search</li><li data-needs="0">project_map</li><li data-needs="0">find_references</li>
-        <li data-needs="1">edit_file</li><li data-needs="1">write_file</li><li data-needs="1">move_file</li><li data-needs="1">rename_symbol</li>
-        <li data-needs="2">run_tests</li><li data-needs="2">run_command</li><li data-needs="2">preview</li><li data-needs="2">tool servers</li>
-      </ul>
-      <blockquote>`roblox-studio__list_roblox_studios` was not run: this session is set to read and change files, but not run commands. Do the work with the tools that are allowed, or ask the person to raise what this session may do.</blockquote>
-      <p class="small">What a model is told when it reaches past its level, word for word. It gets the reason, so it asks you instead of working around it.</p>
-    </div>
-  </section>
-
-  <section class="get" id="get">
-    <img src="img/icon-180.png" alt="" width="72" height="72">
-    <h2>Spire is nearly ready.</h2>
-    <p class="soft">It is in use every day and still being finished. The download opens here.</p>
+  <section class="chapter night" id="get">
+    <p class="corner"><span>Get in early</span><span>Chapter 03</span></p>
+    <img src="img/icon-180.png" alt="" width="84" height="84">
+    <h2 class="giant centre"><span>Get Spire.</span></h2>
+    <p class="lead centre">It is in use every day and still being finished. The download opens here.</p>
     <div class="acts">
-      <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
+      <a class="button big" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
     </div>
     <dl class="needs">
       <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
       <div><dt>For a local model</dt><dd>A graphics card and a GGUF model file</dd></div>
       <div><dt>Or a service</dt><dd>Your own key, instead or beside</dd></div>
+      <div><dt>Installer</dt><dd>18 MB, no administrator rights</dd></div>
     </dl>
     <div class="faq">
-      <details><summary>Does my code go anywhere?</summary><p>With a local model, no: the model runs on your machine and so does everything it reads. If you choose a service, your requests go to that service under your own key, and to nobody else. This website loads nothing from anywhere but itself and keeps one thing in your browser: which scene you chose.</p></details>
+      <details><summary>Does my code go anywhere?</summary><p>With a local model, no: the model runs on your machine and so does everything it reads. If you choose a service, your requests go to that service under your own key, and to nobody else. This website loads nothing from anywhere but itself.</p></details>
       <details><summary>Which models work?</summary><p>Any model in GGUF form that llama.cpp can load. Spire reads the model's own template and settings out of the file, so most work without setup, and it tells you what a model that is too large for your card would cost you.</p></details>
       <details><summary>Will Windows warn me about the installer?</summary><p>Yes, for now. The installer is not yet signed with a Windows publisher certificate, so SmartScreen warns the first time. Updates after that are signed with Spire's own key and checked before they install.</p></details>
       <details><summary>Is there a Mac or Linux version?</summary><p>Not yet. Spire is built for Windows first.</p></details>
     </div>
+    <footer><span>Spire. The work, done on your own machine.</span><a href="changes.html">Release notes</a></footer>
   </section>
 </main>
 
-<footer>
-  <span>Spire. The work, done on your own machine.</span>
-  <span><a href="changes.html">What changed</a></span>
-</footer>
-<script src="app.js" defer></script>
+<a class="follow" href="#get" id="follow"><img src="img/icon-32.png" alt="" width="20" height="20">Get Spire</a>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
