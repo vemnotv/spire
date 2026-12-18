@@ -32,95 +32,91 @@
   <a class="name" href="./"><img src="img/icon-32.png" alt="" width="26" height="26">Spire</a>
   <nav aria-label="On this site">
     <a href="#turn">A turn</a>
-    <a href="#control">Control</a>
+    <a href="#stop-6">Control</a>
     <a href="#get">Get Spire</a>
   </nav>
 </header>
 
+<div class="stage" aria-hidden="true"><canvas id="world"></canvas></div>
+
+<aside class="detail" id="detail" aria-live="polite" hidden>
+  <button type="button" class="detail-close" id="detail-close" aria-label="Back to the whole machine">×</button>
+  <p class="corner">Part of Spire</p>
+  <h2 id="detail-name"></h2>
+  <p class="detail-say" id="detail-say"></p>
+  <ul class="detail-tiles" id="detail-tiles"></ul>
+  <div class="detail-acts">
+    <button type="button" class="button ghost" id="detail-back">Back to the machine</button>
+    <a class="button" href="#turn">See it in a turn</a>
+  </div>
+</aside>
+
 <main id="main">
   <section class="world" id="top" aria-label="Spire, as a small world you can click around">
-    <canvas id="world"></canvas>
     <div class="world-words">
       <h1><span>Your model.</span><span>Your machine.</span><span>Your editor.</span></h1>
       <p>Spire is a code editor with its own AI agent, running on your graphics card. This is everything in it.</p>
     </div>
     <p class="world-hint"><i></i>Click anything to see what it does</p>
-    <a class="world-down" href="#turn">Scroll<i></i></a>
-
-    <aside class="detail" id="detail" aria-live="polite" hidden>
-      <button type="button" class="detail-close" id="detail-close" aria-label="Back to the whole machine">×</button>
-      <p class="corner">Part of Spire</p>
-      <h2 id="detail-name"></h2>
-      <p class="detail-say" id="detail-say"></p>
-      <ul class="detail-tiles" id="detail-tiles"></ul>
-      <div class="detail-acts">
-        <button type="button" class="button ghost" id="detail-back">Back to the machine</button>
-        <a class="button" href="#turn">See it in a turn</a>
-      </div>
-    </aside>
+    <a class="world-down" href="#turn">Scroll to follow a turn<i></i></a>
   </section>
 
-  <section class="chapter violet" id="turn">
-    <p class="corner"><span>About a turn</span><span>Chapter 01</span></p>
-    <h2 class="giant"><span>It reads.</span><span>It writes.</span><span>It proves it.</span></h2>
-    <div class="chapter-cols">
-      <p>Ask in your own words. Spire maps the project, reads what matters, makes the change, runs your tests, and says what it did and what it did not.</p>
-      <p>Below are three real sessions, shortened. The window is drawn in your browser; the steps are the ones Spire showed.</p>
-    </div>
-    <div class="reels">
-      <button type="button" data-reel="feature" aria-pressed="true">Add a feature, with its test</button>
-      <button type="button" data-reel="rework" aria-pressed="false">Rework what is already there</button>
-      <button type="button" data-reel="refused" aria-pressed="false">Reach further than it may</button>
-    </div>
-    <div class="sheet">
-      <div class="window" id="hero-window">
-        <div class="w-title" aria-hidden="true">
-          <span class="lights"><i></i><i></i><i></i></span><span class="proj">shop</span>
-          <span class="tab on">Files</span><span class="tab">Search</span><span class="tab">Git</span><span class="tab">Review</span><span class="tab">Terminal</span><span class="tab">Debug</span><span class="tab on">Agent</span>
-        </div>
-        <div class="w-body" aria-hidden="true">
-          <div class="w-tree"></div>
-          <div class="w-code"></div>
-          <div class="w-agent"><h3>Agent</h3><div class="w-log"></div><div class="w-box"><span class="chip">Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, local</span></div></div>
-        </div>
-        <div class="w-status" aria-hidden="true"><span class="path">shop/cart.py</span><span class="grow"></span><span>master</span><span>UTF-8</span></div>
-      </div>
-    </div>
-    <p class="sr">In the first session Spire was asked to add a discount code with a test. It mapped the project, read three files, edited two, ran the tests and reported five passing. In the second it was told the grass animation was terrible; it read the code, planned, rewrote one file, edited another, and said plainly that nothing had been run. In the third it tried a Roblox Studio tool while only allowed to change files; the call was refused with the reason, and it said so instead of working around it.</p>
-  </section>
-
-  <section class="chapter ivory" id="control">
-    <p class="corner"><span>About control</span><span>Chapter 02</span></p>
-    <h2 class="giant"><span>You hold</span><span>the reins.</span></h2>
-    <div class="control-cols">
-      <div>
-        <p class="lead">Every session runs at one level, chosen beside the message box. Spire never raises its own. Try them.</p>
+  <section class="trip" id="turn" aria-label="One turn, followed through Spire">
+    <i class="mark" id="stop-1" style="top:0svh"></i><i class="mark" id="stop-2" style="top:100svh"></i><i class="mark" id="stop-3" style="top:200svh"></i><i class="mark" id="stop-4" style="top:300svh"></i><i class="mark" id="stop-5" style="top:400svh"></i><i class="mark" id="stop-6" style="top:500svh"></i>
+    <div class="trip-pin">
+      <article class="card" data-stop="1" aria-labelledby="stop-h-1">
+        <p class="corner"><span>A turn, from start to end</span><span>1 / 6</span></p>
+        <h2 id="stop-h-1"><span><b>You ask.</b></span></h2>
+        <p class="card-say">In your own words, in the box beside your code. Spire maps the project before it opens a single file.</p>
+        <div class="demo" data-demo="ask" aria-hidden="true"></div>
+      </article>
+      <article class="card" data-stop="2" aria-labelledby="stop-h-2">
+        <p class="corner"><span>A turn, from start to end</span><span>2 / 6</span></p>
+        <h2 id="stop-h-2"><span><b>It reads.</b></span></h2>
+        <p class="card-say">The model runs on your graphics card. Every file it opens is named as it opens it.</p>
+        <div class="demo" data-demo="think" aria-hidden="true"></div>
+      </article>
+      <article class="card" data-stop="3" aria-labelledby="stop-h-3">
+        <p class="corner"><span>A turn, from start to end</span><span>3 / 6</span></p>
+        <h2 id="stop-h-3"><span><b>It writes.</b></span></h2>
+        <p class="card-say">Changes land in the editor you are looking at, line by line, each one in a diff you can take back.</p>
+        <div class="demo" data-demo="write" aria-hidden="true"></div>
+      </article>
+      <article class="card" data-stop="4" aria-labelledby="stop-h-4">
+        <p class="corner"><span>A turn, from start to end</span><span>4 / 6</span></p>
+        <h2 id="stop-h-4"><span><b>It runs.</b></span></h2>
+        <p class="card-say">When you allow it, Spire runs your own tests in the terminal and reads what they print.</p>
+        <div class="demo" data-demo="run" aria-hidden="true"></div>
+      </article>
+      <article class="card" data-stop="5" aria-labelledby="stop-h-5">
+        <p class="corner"><span>A turn, from start to end</span><span>5 / 6</span></p>
+        <h2 id="stop-h-5"><span><b>It proves</b></span><span><b>it.</b></span></h2>
+        <p class="card-say">The answer says what changed and what was checked. When nothing could be run, it says that just as plainly.</p>
+        <div class="demo" data-demo="prove" aria-hidden="true"></div>
+      </article>
+      <article class="card" data-stop="6" aria-labelledby="stop-h-6">
+        <p class="corner"><span>A turn, from start to end</span><span>6 / 6</span></p>
+        <h2 id="stop-h-6"><span><b>You hold</b></span><span><b>the reins.</b></span></h2>
+        <p class="card-say">One level a session, chosen by you. Spire never raises its own. Try them.</p>
         <div class="dial" role="group" aria-label="What the agent may do">
           <button type="button" data-reach="0" aria-pressed="false">Look</button>
           <button type="button" data-reach="1" aria-pressed="true">Edit files</button>
           <button type="button" data-reach="2" aria-pressed="false">Run commands</button>
         </div>
-        <p class="reach-says" id="reach-says"></p>
-      </div>
-      <div class="reach-board" aria-hidden="true">
-        <ul id="reach-tools">
-          <li data-needs="0">read_file</li><li data-needs="0">search</li><li data-needs="0">project_map</li><li data-needs="0">find_references</li>
-          <li data-needs="1">edit_file</li><li data-needs="1">write_file</li><li data-needs="1">move_file</li><li data-needs="1">rename_symbol</li>
-          <li data-needs="2">run_tests</li><li data-needs="2">run_command</li><li data-needs="2">preview</li><li data-needs="2">tool servers</li>
-        </ul>
-        <blockquote>`roblox-studio__list_roblox_studios` was not run: this session is set to read and change files, but not run commands. Do the work with the tools that are allowed, or ask the person to raise what this session may do.</blockquote>
-        <p class="small">What a model is told when it reaches past its level, word for word.</p>
-      </div>
+        <div class="demo" data-demo="allow" aria-hidden="true"></div>
+      </article>
     </div>
+    <p class="sr">Spire was asked to add a discount code with a test. It mapped the project, read three files, edited two, ran the tests and reported five passing. In another session, with no way to run anything, it said plainly that nothing had been run. In a third it reached for a tool above its level; the call was refused with the reason, and it said so instead of working around it.</p>
   </section>
 
-  <section class="chapter night" id="get">
-    <p class="corner"><span>Get in early</span><span>Chapter 03</span></p>
-    <img src="img/icon-180.png" alt="" width="84" height="84">
-    <h2 class="giant centre"><span>Get Spire.</span></h2>
-    <p class="lead centre">It is in use every day and still being finished. The download opens here.</p>
-    <div class="acts">
-      <a class="button big" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
+  <section class="get" id="get">
+    <div class="get-head">
+      <p class="corner"><span>Get in early</span><span>Windows 10 and 11</span></p>
+      <h2 class="giant"><span>Get</span><span>Spire.</span></h2>
+      <div class="get-act">
+        <p class="lead">It is in use every day and still being finished. The download opens here.</p>
+        <a class="button big" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
+      </div>
     </div>
     <dl class="needs">
       <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
@@ -128,17 +124,20 @@
       <div><dt>Or a service</dt><dd>Your own key, instead or beside</dd></div>
       <div><dt>Installer</dt><dd>18 MB, no administrator rights</dd></div>
     </dl>
-    <div class="faq">
-      <details><summary>Does my code go anywhere?</summary><p>With a local model, no: the model runs on your machine and so does everything it reads. If you choose a service, your requests go to that service under your own key, and to nobody else. This website loads nothing from anywhere but itself.</p></details>
-      <details><summary>Which models work?</summary><p>Any model in GGUF form that llama.cpp can load. Spire reads the model's own template and settings out of the file, so most work without setup, and it tells you what a model that is too large for your card would cost you.</p></details>
-      <details><summary>Will Windows warn me about the installer?</summary><p>Yes, for now. The installer is not yet signed with a Windows publisher certificate, so SmartScreen warns the first time. Updates after that are signed with Spire's own key and checked before they install.</p></details>
-      <details><summary>Is there a Mac or Linux version?</summary><p>Not yet. Spire is built for Windows first.</p></details>
+    <div class="asked">
+      <h3>Asked before downloading</h3>
+      <div class="faq">
+        <details><summary>Does my code go anywhere?</summary><p>With a local model, no: the model runs on your machine and so does everything it reads. If you choose a service, your requests go to that service under your own key, and to nobody else. This website loads nothing from anywhere but itself.</p></details>
+        <details><summary>Which models work?</summary><p>Any model in GGUF form that llama.cpp can load. Spire reads the model's own template and settings out of the file, so most work without setup, and it tells you what a model that is too large for your card would cost you.</p></details>
+        <details><summary>Will Windows warn me about the installer?</summary><p>Yes, for now. The installer is not yet signed with a Windows publisher certificate, so SmartScreen warns the first time. Updates after that are signed with Spire's own key and checked before they install.</p></details>
+        <details><summary>Is there a Mac or Linux version?</summary><p>Not yet. Spire is built for Windows first.</p></details>
+      </div>
     </div>
     <footer><span>Spire. The work, done on your own machine.</span><a href="changes.html">Release notes</a></footer>
   </section>
 </main>
 
-<a class="follow" href="#get" id="follow"><img src="img/icon-32.png" alt="" width="20" height="20">Get Spire</a>
+<nav class="rail" id="rail" aria-label="The steps of a turn"><a href="#stop-1" data-go="1"><i></i><span>Ask</span></a><a href="#stop-2" data-go="2"><i></i><span>Read</span></a><a href="#stop-3" data-go="3"><i></i><span>Write</span></a><a href="#stop-4" data-go="4"><i></i><span>Run</span></a><a href="#stop-5" data-go="5"><i></i><span>Prove</span></a><a href="#stop-6" data-go="6"><i></i><span>Allow</span></a></nav>
 
 <script type="module" src="app.js"></script>
 </body>

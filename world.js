@@ -55,7 +55,7 @@ const MONO = '"JetBrains Mono", Consolas, monospace', DISPLAY = '"Bricolage Grot
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 }
 function written(text, size, color, weight = 800, font = DISPLAY, spacing = 0) {     // words lying on the ground
-  const c = document.createElement('canvas'), g = c.getContext('2d'), px = 160;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), px = size > 2 ? 400 : 160; spacing *= px / 160;
   g.font = `${weight} ${px}px ${font}`; if (spacing) g.letterSpacing = spacing + 'px';
   const w = Math.ceil(g.measureText(text).width) + 40; c.width = w; c.height = px * 1.3;
   g.font = `${weight} ${px}px ${font}`; if (spacing) g.letterSpacing = spacing + 'px'; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 20, c.height / 2);
@@ -65,6 +65,8 @@ function written(text, size, color, weight = 800, font = DISPLAY, spacing = 0) {
 }
 
 // ---- the things
+let forced = null;                            // the level the page's dial has set the gate to, or none
+export function setLevel(n) { forced = n; }
 const things = {}, spin = [], tickers = [];
 function thing(key, build) { const g = new THREE.Group(); build(g); const [x, z] = PARTS[key].at; g.position.set(x, 0, z); g.userData.key = key; g.userData.home = g.position.clone(); things[key] = g; scene.add(g); return g; }
 
@@ -113,7 +115,7 @@ thing('gate', g => {                          // a barrier, and three lights for
   g.add(put(box(0.7, 3.0, 0.7, M.ivory, 0.14), -2.1, 1.5, 0)); g.add(put(box(0.7, 3.0, 0.7, M.ivory, 0.14), 2.1, 1.5, 0));
   const bar = new THREE.Group(); const arm = box(4.0, 0.34, 0.34, M.violet, 0.1); arm.position.x = 2.0; bar.add(arm); bar.position.set(-2.1, 2.2, 0.5); g.add(bar);
   const lamps = [0, 1, 2].map(i => { const l = cyl(0.2, 0.14, new THREE.MeshBasicMaterial({ color: 0x3b356e })); l.rotation.x = Math.PI / 2; l.position.set(2.1, 2.5 - i * 0.6, 0.4); g.add(l); return l; });
-  tickers.push(t => { const lvl = Math.floor((t * 0.35) % 3); lamps.forEach((l, i) => l.material.color.setHex(i <= lvl ? (i === 2 ? 0xffc35c : SIGNAL) : 0x3b356e)); const want = lvl === 2 ? -1.15 : -0.02; bar.rotation.z += (want - bar.rotation.z) * 0.06; });
+  tickers.push(t => { const lvl = forced === null ? Math.floor((t * 0.35) % 3) : forced; lamps.forEach((l, i) => l.material.color.setHex(i <= lvl ? (i === 2 ? 0xffc35c : SIGNAL) : 0x3b356e)); const want = lvl === 2 ? -1.15 : -0.02; bar.rotation.z += (want - bar.rotation.z) * 0.06; });
 });
 thing('tools', g => {                         // a block of sockets, plugs going in
   g.add(put(box(3.8, 1.5, 2.2, M.ivory, 0.2), 0, 0.75, 0));
@@ -187,6 +189,38 @@ function writeGround() {
 }
 writeGround(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(writeGround);
 
+// ---- the journey: scrolling goes from thing to thing, as a turn does, and a signal goes with it
+export const STOPS = [null, 'project', 'model', 'editor', 'terminal', 'tests', 'gate', null];
+const LEGS = {                                 // the way from each stop to the next, along the paths
+  1: [A('project'), [-4.5, -13], A('model')],
+  2: [A('model'), [1, -4.5], A('editor')],
+  3: [A('editor'), [10, -13], A('terminal')],
+  4: [A('terminal'), [10, 1], A('tests')],
+  5: [A('tests'), [11, 6], A('gate')]
+};
+let trip = 0;
+export function travel(f) { trip = Math.max(0, Math.min(STOPS.length - 1, f)); }
+const signal = new THREE.Group();
+{ const core = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const a = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 24), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.4 }));
+  const b = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 24), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.12 }));
+  const lamp = new THREE.PointLight(SIGNAL, 30, 9); signal.add(core, a, b, lamp); signal.visible = false; scene.add(signal); }
+const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.9, 64), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; scene.add(ring);
+function along(leg, u) {                       // a point u of the way along a leg
+  let total = 0; const lens = []; for (let i = 0; i < leg.length - 1; i++) { const l = Math.hypot(leg[i + 1][0] - leg[i][0], leg[i + 1][1] - leg[i][1]); lens.push(l); total += l; }
+  let d = u * total; for (let i = 0; i < lens.length; i++) { if (d <= lens[i] || i === lens.length - 1) { const k = Math.min(1, d / lens[i]); return [leg[i][0] + (leg[i + 1][0] - leg[i][0]) * k, leg[i][1] + (leg[i + 1][1] - leg[i][1]) * k]; } d -= lens[i]; }
+}
+const HOME = new THREE.Vector3(-2.4, 0, -2.6);
+function pose(i, out) {                        // where the camera looks at a stop, and how close
+  const key = STOPS[i], wide = canvas.clientWidth > 900, aspect = canvas.clientWidth / canvas.clientHeight;
+  if (!key) { out.t.copy(HOME); out.z = i === 0 ? 1 : 0.86; return out; }
+  out.z = wide ? 2.1 : 2.9; out.t.copy(things[key].userData.home).setY(1.2);
+  if (wide) out.t.addScaledVector(RIGHT, -(VIEW * aspect / out.z) * 0.2); else out.t.y -= VIEW / out.z * 0.16;
+  return out;
+}
+const pA = { t: new THREE.Vector3(), z: 1 }, pB = { t: new THREE.Vector3(), z: 1 };
+
 // ---- arriving: each thing drops in, one after another
 const order = ['project', 'model', 'editor', 'terminal', 'tests', 'gate', 'tools', 'memory', 'git'];
 order.forEach(k => { things[k].scale.setScalar(0.0001); });
@@ -217,8 +251,9 @@ export function onChoose(fn) { listeners.push(fn); }
 export function choose(key) { chosen = key; turned = 0; listeners.forEach(f => f(key)); canvas.style.cursor = 'grab'; }
 export function release() { chosen = null; listeners.forEach(f => f(null)); }
 
-let seen = true; if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(canvas);
-const clock = new THREE.Clock(); const tmp = new THREE.Vector3();
+let seen = true;
+export function rest(covered) { seen = !covered; }      // the page says when a sheet has covered the world
+const clock = new THREE.Clock(); const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(); let active = null;
 function frame() {
   requestAnimationFrame(frame);
   if (!seen || document.hidden) { clock.getDelta(); return; }
@@ -228,7 +263,7 @@ function frame() {
   spin.forEach(([o, v]) => { o.rotation.y -= v * dt; });
   tickers.forEach(f => f(t));
   motes.forEach(([m, i]) => { m.position.y = 0.8 + 0.3 * Math.sin(t * 1.2 + i * 1.7); m.rotation.y = t * 0.6 + i; });
-  pulses.forEach(p => { let d = ((t * p.speed + p.off * p.total) % (p.total + 4)); if (d > p.total) { p.s.visible = false; return; } p.s.visible = focus < 0.5; for (let k = 0; k < p.segs.length; k++) { if (d <= p.segs[k]) { const a = p.r[k], b = p.r[k + 1], u = d / p.segs[k]; p.s.position.set(a[0] + (b[0] - a[0]) * u, 0.3, a[1] + (b[1] - a[1]) * u); break; } d -= p.segs[k]; } });
+  pulses.forEach(p => { let d = ((t * p.speed + p.off * p.total) % (p.total + 4)); if (d > p.total) { p.s.visible = false; return; } p.s.visible = focus < 0.5 && (trip < 0.6 || trip > 6.4); for (let k = 0; k < p.segs.length; k++) { if (d <= p.segs[k]) { const a = p.r[k], b = p.r[k + 1], u = d / p.segs[k]; p.s.position.set(a[0] + (b[0] - a[0]) * u, 0.3, a[1] + (b[1] - a[1]) * u); break; } d -= p.segs[k]; } });
   // hovering
   if (!chosen) { ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(Object.values(things), true)[0]; const k = hit ? keyOf(hit.object) : null; if (k !== hot) { hot = k; canvas.style.cursor = k ? 'pointer' : ''; } }
   // one thing chosen: it comes forward, the rest stand down
@@ -236,15 +271,24 @@ function frame() {
   Object.keys(things).forEach(k => {
     const g = things[k], mine = k === chosen;
     if (focus > 0.01 || mine) { const s = mine ? 1 : Math.max(0.0001, 1 - ease.io(Math.min(1, focus * 1.3))); if (born !== null && t - born > 2.5) g.scale.setScalar(s); }
-    const lift = (k === hot && !chosen) ? 0.5 : 0; if (born !== null && t - born > 2.5) g.position.y += (lift - g.position.y) * Math.min(1, dt * 9);
+    const lift = ((k === hot || k === active) && !chosen) ? 0.5 : 0; if (born !== null && t - born > 2.5) g.position.y += (lift - g.position.y) * Math.min(1, dt * 9);
     if (mine) g.rotation.y += dt * 0.35 + turned, turned = 0;
   });
   labels.forEach(l => { l.material.opacity = 1 - focus; });
   // the camera: drifts with the pointer; goes to the chosen thing and holds it left of centre
   have.x += (want.x - have.x) * 0.04; have.y += (want.y - have.y) * 0.04;
-  const target = tmp.set(-2.4, 0, -2.6); let z = 1;
+  const target = tmp.copy(HOME); let z = 1;
   if (chosen) { const g = things[chosen]; z = 2.7; const wide = canvas.clientWidth > 900; target.copy(g.userData.home).setY(1.6).addScaledVector(RIGHT, wide ? (VIEW * (canvas.clientWidth / canvas.clientHeight) / z) * 0.23 : 0); if (!wide) target.y -= VIEW / z * 0.2; }
-  else target.addScaledVector(RIGHT, have.x * 0.9).add(new THREE.Vector3(have.y * 0.5, 0, have.y * 0.5));
+  else {
+    const i = Math.min(STOPS.length - 2, Math.floor(trip)), frac = trip - i, u = ease.io(Math.max(0, Math.min(1, (frac - 0.22) / 0.62)));
+    pose(i, pA); pose(i + 1, pB); target.lerpVectors(pA.t, pB.t, u); z = pA.z + (pB.z - pA.z) * u;
+    target.addScaledVector(RIGHT, have.x * 0.7 / z).add(tmp2.set(have.y * 0.4 / z, 0, have.y * 0.4 / z));
+    // the signal: at the stop while the camera rests there, on its way while the camera moves
+    const on = trip > 0.6 && trip < 6.4; signal.visible = on && focus < 0.5;
+    if (on) { const leg = LEGS[Math.max(1, Math.min(5, i))], k = i < 1 ? 0 : i > 5 ? 1 : u, at = along(leg, k); signal.position.set(at[0], 0.75 + 0.12 * Math.sin(t * 3), at[1]); const moving = Math.sin(Math.PI * k); signal.scale.setScalar(0.5 + 0.6 * moving + 0.05 * Math.sin(t * 5)); }
+    const near = Math.round(trip), key = STOPS[near], rest = 1 - Math.min(1, Math.abs(trip - near) * 3.2);
+    if (key) { ring.position.x = things[key].userData.home.x; ring.position.z = things[key].userData.home.z; ring.material.opacity = 0.75 * rest * (1 - focus); ring.scale.setScalar(1 + 0.12 * ((t * 0.7) % 1)); active = rest > 0.5 ? key : null; } else { ring.material.opacity = 0; active = null; }
+  }
   look.lerp(target, Math.min(1, dt * 4)); zoom += (z - zoom) * Math.min(1, dt * 4);
   camera.zoom = zoom; camera.position.copy(look).addScaledVector(DIR, 60); camera.lookAt(look); camera.updateProjectionMatrix();
   renderer.render(scene, camera);
