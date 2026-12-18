@@ -211,7 +211,9 @@ header.top.wrap{width:auto;margin:0}
 
 @media (max-width:1000px){
   .top nav{display:none}
-  .hero-text{padding-top:2rem}
+  .hero{align-items:flex-end;padding-bottom:3.5rem}
+  .hero::after{height:62%;background:linear-gradient(transparent,var(--night) 38%)}
+  .hint{display:none}
   .w-body{grid-template-columns:minmax(0,1fr) 15rem;height:24rem}.w-tree{display:none}
   .turn{grid-template-columns:1fr;gap:0}.turn-stage{position:sticky;top:4.2rem;order:-1;margin-top:2rem;z-index:2}
   .turn-stage .w-body{grid-template-columns:minmax(0,1fr) 13rem;height:15rem}

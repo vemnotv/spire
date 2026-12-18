@@ -105,8 +105,8 @@
       canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H);
       var wide = w > 1000, aspect = w / h;
       gl.uniform2f(U.r, W, H);
-      gl.uniform2f(U.off, wide ? 0.25 * aspect : 0, wide ? -0.02 : 0.2);
-      gl.uniform1f(U.zoom, wide ? 1.3 : 1.55);
+      gl.uniform2f(U.off, wide ? 0.25 * aspect : 0, wide ? -0.02 : 0.27);
+      gl.uniform1f(U.zoom, wide ? 1.3 : 0.72);
     }
     window.addEventListener('resize', fit); fit();
     window.addEventListener('pointermove', function (e) { want.x = e.clientX / window.innerWidth - 0.5; want.y = e.clientY / window.innerHeight - 0.5; }, { passive: true });
