@@ -142,8 +142,8 @@ p { max-width: 62ch; margin: 0 0 1rem; }
 /* Measured: a before and an after, drawn to scale. */
 .measures { margin-top: 2.5rem; display: grid; gap: 2.2rem; max-width: 60rem; }
 .measure h3 { margin-bottom: 0.9rem; }
-.bars { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.45rem 1rem; align-items: center; font-family: var(--mono); font-size: 0.9rem; }
-.bars span { color: var(--mute); }
+.bars { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.45rem 1rem; align-items: start; font-family: var(--mono); font-size: 0.9rem; }
+.bars span { color: var(--mute); line-height: 1.9rem; }
 .bar { min-height: 1.9rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0; }
 .bar i { display: block; flex: 0 0 auto; height: 1.9rem; min-width: 3px; border-radius: 3px; background: var(--line); width: calc(var(--w) * 1%); }
 .bar.now i { background: linear-gradient(90deg, var(--a), var(--b)); }
