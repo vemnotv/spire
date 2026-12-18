@@ -44,8 +44,8 @@ p,h1,h2,h3{margin:0}
 .stage{position:fixed;inset:0;z-index:0}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 main{position:relative;z-index:1}
-.world,.trip{pointer-events:none}
-.world a,.card{pointer-events:auto}
+.stage ~ main{pointer-events:none}          /* the world is behind the page; what is not a card lets a click through to it */
+.world a,.card,.get{pointer-events:auto}
 .world{position:relative;height:100vh;height:100svh}
 .world-words{position:absolute;left:var(--edge);bottom:calc(var(--edge) + .4rem);max-width:min(34rem,60vw);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 h1{font:800 clamp(2.2rem,4.4vw,4.6rem)/.86 var(--display);letter-spacing:-.045em;text-transform:uppercase}
@@ -59,6 +59,11 @@ h1 span{display:block}
 @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 body.chosen .world-words,body.chosen .world-hint,body.chosen .world-down,body.away .world-hint,body.away .world-down{opacity:0;transform:translateY(1rem)}
 body.chosen .world-down,body.away .world-down{transform:translateX(-50%)}
+
+.tip{position:fixed;left:0;top:0;z-index:25;pointer-events:none;background:var(--ivory);color:var(--ink);font:700 .86rem var(--body);padding:.4rem .7rem;border-radius:.6rem;white-space:nowrap;opacity:0;transition:opacity .25s var(--ease);box-shadow:0 .6rem 1.4rem rgba(8,6,24,.4)}
+.tip.on{opacity:1}
+.tip::after{content:" · open";color:rgba(20,17,43,.55);font-weight:400}
+@media (hover:none){.tip{display:none}}
 
 /* ---- one part, brought forward */
 .detail{position:fixed;z-index:30;right:var(--edge);top:50%;width:min(31rem,calc(100vw - 2*var(--edge)));background:var(--ivory);color:var(--ink);border-radius:1.5rem;padding:1.8rem;

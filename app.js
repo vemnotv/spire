@@ -35,6 +35,11 @@ function hook() {
     tiles.innerHTML = ''; part.tiles.forEach(([head, body]) => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = head; li.append(b, body); tiles.append(li); });
     chosenAt = scrollY; panel.hidden = false; document.body.classList.add('chosen'); requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('open')));
   });
+  // what is under the pointer, named beside it: so it is plain that the thing can be opened
+  const tip = $('#tip'); let over = null;
+  world.onHover(key => { over = key; tip.textContent = key ? world.PARTS[key].name : ''; tip.classList.toggle('on', !!key); });
+  addEventListener('pointermove', e => { if (over) tip.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 18}px)`; }, { passive: true });
+  world.onChoose(key => { if (key) tip.classList.remove('on'); });
   const back = () => world.release();
   $('#detail-close').addEventListener('click', back); $('#detail-back').addEventListener('click', back);
   $('.detail-acts a').addEventListener('click', back);
@@ -66,7 +71,7 @@ const PLAYS = {
     [700, () => add(d, 'tool', '→ <b>read_file</b> shop/cart.py')], [600, () => add(d, 'tool', '→ <b>read_file</b> shop/pricing.py')], [600, () => add(d, 'tool', '→ <b>read_file</b> tests/test_cart.py')]
   ],
   write: d => [[100, () => { add(d, 'tabname', 'shop/cart.py'); add(d, 'tool', '→ <b>edit_file</b> shop/cart.py'); }],
-    ...CART.map((l, i) => [i ? 330 : 700, () => add(d, 'line', `<i>${i + 3}</i><span>${paint(l)}</span>`, 8)])],
+    ...CART.map((l, i) => [i ? 330 : 700, () => add(d, 'line', `<i>${i + 3}</i><span>${paint(l)}</span>`, 6)])],
   run: d => [
     [200, () => add(d, 'from', 'level: Run commands, switched on by you')],
     [600, () => add(d, 'tool', '→ <b>edit_file</b> tests/test_cart.py')],
