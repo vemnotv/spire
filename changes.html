@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="nexus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed in Spire</title>
+<meta name="description" content="Every change in the current build of Spire, newest first.">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap">
+  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="28" height="28">Spire</a>
+  <nav aria-label="On this site">
+    <a href="./#watch">Watch it work</a>
+    <a href="./#measured">Measured</a>
+    <a href="./#editor">The editor</a>
+    <a href="changes.html" aria-current="page">What changed</a>
+    <a href="./#get">Get Spire</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <h1 style="max-width:14ch">What changed.</h1>
+    <p class="lede">The current build is Spire 0.1.0 (a36ecd2a), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <ul class="changes">
+      <li>A plan sent with its line breaks written out is read as its separate steps.</li>
+      <li>A model whose thoughts keep running to their limit thinks for half as long for the rest of that turn.</li>
+      <li>A turn that keeps looking through earlier conversations is told where the work is, and then stopped from looking further until it changes a file.</li>
+      <li>The instructions and tools a model reads at its first question are kept between launches for every model, including ones that cannot go back partway.</li>
+      <li>A second and later question no longer has the whole conversation read again before its first word.</li>
+      <li>When a tool server says its program is closed, the model tells you instead of trying to install or start it.</li>
+      <li>A script the model writes in Lua or Python is told so plainly, with the right words.</li>
+      <li>spire --doctor says whether this copy can fetch its own updates.</li>
+      <li>Reading a file is no longer cut short for a whole conversation after a model is loaded warm.</li>
+      <li>Asking for a review now works as printed: it names the flag it needs, and says at once when a project has nothing to compare with.</li>
+      <li>A quote the model reads off a picture is no longer questioned.</li>
+      <li>An update that Spire did not sign is refused as before, and now also said to you once.</li>
+      <li>A tool the model makes for itself is told plainly what is wrong with its script.</li>
+      <li>Python tests written as plain functions are run with pytest, so the test tool and the check after an answer see them.</li>
+      <li>A model loaded with and without its draft head keeps a front for each, so neither is read again.</li>
+      <li>A question that names the tool to use is answered once, without a detour to search for the tool.</li>
+      <li>Scripts the model writes to read many files at once now work: they find files, read whole files, and run at the first try.</li>
+      <li>A message that asks only to be read to and says to change nothing is held to reading; a request for an edit never is.</li>
+      <li>A copy whose update key has stopped working says so once, instead of failing quietly.</li>
+      <li>A model can be named with its .gguf extension.</li>
+      <li>The run-this-test mark works when the project is one folder below the folder you opened.</li>
+      <li>The project one folder below the folder you opened is the one whose tests run.</li>
+      <li>Tool servers with many tools are listed and called on request, so a short message is answered sooner.</li>
+      <li>A new conversation no longer reads every tool again before its first word.</li>
+      <li>A model just loaded no longer reads its instructions and tools again before the first word.</li>
+      <li>Updates now arrive by themselves: a newer build is fetched and offered in the status bar.</li>
+    </ul>
+  </div>
+</main>
+<footer class="wrap">
+  <span>Spire. Made for people who want the work done on their own machine.</span>
+  <span class="scene-pick" role="group" aria-label="The backdrop behind this page">
+    <button type="button" data-scene-pick="nexus" aria-pressed="true">Nexus</button>
+    <button type="button" data-scene-pick="tokyo-rain" aria-pressed="false">Tokyo Rain</button>
+    <button type="button" data-scene-pick="code-rain" aria-pressed="false">Code Rain</button>
+  </span>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

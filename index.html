@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="nexus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spire: your own model, working in your own editor</title>
+<meta name="description" content="Spire is a code editor with an agent built in. The agent runs on your own graphics card, reads your project, makes the change, runs the tests, and shows you each step.">
+<meta name="theme-color" content="#111317">
+<meta property="og:title" content="Spire: your own model, working in your own editor">
+<meta property="og:description" content="A code editor whose agent runs on your own graphics card and shows you every step it takes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vemnotv.github.io/spire/img/split.webp">
+<meta property="og:url" content="https://vemnotv.github.io/spire/">
+<link rel="canonical" href="https://vemnotv.github.io/spire/">
+<link rel="icon" href="img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/bricolage-grotesque-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<!--
+  Three things wait for the owner and are marked TODO below: the download's address,
+  the price and where to buy, and a contact address. Until then the download is switched off.
+  Nothing on this page claims a thing Spire does not do; the replays and figures are from real sessions.
+-->
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top wrap">
+  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="28" height="28">Spire</a>
+  <nav aria-label="On this site">
+    <a href="#watch">Watch it work</a>
+    <a href="#measured">Measured</a>
+    <a href="#editor">The editor</a>
+    <a href="#control">Control</a>
+    <a href="changes.html">What changed</a>
+    <a href="#get">Get Spire</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <h1>Your own model, working in your own editor.</h1>
+    <p class="lede">Spire is a code editor with an agent built in. The agent runs on your graphics card, reads your project, makes the change, runs the tests, and shows you each step as it takes it. Nothing leaves your machine unless you point it at a service yourself.</p>
+    <div class="acts">
+      <!-- TODO(owner): the download's address. Switched off until then. -->
+      <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows, opening soon</a>
+      <a class="button quiet" href="#watch">Watch it work</a>
+    </div>
+    <p class="small">Windows 10 and 11, 64-bit. The backdrop behind this page is the one Spire draws behind your code; move your pointer through it, or change it in the status bar below.</p>
+
+    <div class="window" id="replay">
+      <div class="w-title" aria-hidden="true">
+        <span class="proj">shop</span>
+        <span class="tab on">Files</span><span class="tab">Search</span><span class="tab">Git</span><span class="tab">Review</span><span class="tab">Problems</span><span class="tab">Terminal</span><span class="tab">Debug</span><span class="tab on">Agent</span>
+      </div>
+      <div class="w-body" aria-hidden="true">
+        <div class="w-tree"></div>
+        <div class="w-code"></div>
+        <div class="w-agent">
+          <h3>Agent</h3>
+          <div class="w-log"></div>
+          <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, on this machine</span></div>
+        </div>
+      </div>
+      <div class="w-status">
+        <span class="path" aria-hidden="true">shop/cart.py</span>
+        <span class="scene-pick" role="group" aria-label="The backdrop behind this page">
+          <button type="button" data-scene-pick="nexus" aria-pressed="true">Nexus</button>
+          <button type="button" data-scene-pick="tokyo-rain" aria-pressed="false">Tokyo Rain</button>
+          <button type="button" data-scene-pick="code-rain" aria-pressed="false">Code Rain</button>
+        </span>
+        <span class="hide-s" aria-hidden="true">master</span><span class="hide-s" aria-hidden="true">UTF-8</span><span class="hide-s" aria-hidden="true">Spaces: 4</span>
+      </div>
+    </div>
+    <div class="reels" id="watch">
+      <button type="button" data-reel="feature" aria-pressed="true">Add a feature, with its test</button>
+      <button type="button" data-reel="rework" aria-pressed="false">Rework what is already there</button>
+      <button type="button" data-reel="refused">Reach further than it may</button>
+      <span class="small">Three real sessions, shortened. The window is drawn here; the steps are what Spire showed.</span>
+    </div>
+    <p class="sr">In the first session Spire was asked to add a discount code with a test. It mapped the project, read three files, edited two, ran the tests and reported five passing. In the second it was told the grass animation was terrible; it read the code, planned, rewrote one file, edited another, and said plainly that nothing had been run. In the third it tried a Roblox Studio tool while only allowed to change files; the call was refused with the reason, and it said so instead of working around it.</p>
+  </div>
+
+  <section class="wrap" id="measured">
+    <h2>Measured on one card, and published.</h2>
+    <p class="soft">A model at home is slower than a data centre, so what Spire does around the model matters more than anywhere else. These are from its own logs, on one RTX 3090 with a 35-billion-parameter open model, before and after the work of one week in December 2026. Bars are to scale.</p>
+    <div class="measures">
+      <div class="measure">
+        <h3>A second question in the same conversation</h3>
+        <div class="bars">
+          <span>before</span><div class="bar was"><i style="--w:100"></i><b>9,344 tokens read first</b></div>
+          <span>now</span><div class="bar now"><i style="--w:1.02"></i><b>95</b></div>
+        </div>
+        <p>The model used to read the whole conversation again before its first word: 43 seconds here, and longer as the conversation grew. Now it reads only what is new.</p>
+      </div>
+      <div class="measure">
+        <h3>The first question after Spire starts</h3>
+        <div class="bars">
+          <span>before</span><div class="bar was"><i style="--w:100"></i><b>6,851 tokens read first</b></div>
+          <span>now</span><div class="bar now"><i style="--w:3.14"></i><b>215</b></div>
+        </div>
+        <p>Spire's instructions and tools are read once and kept between launches, so the wait before the first word is the model loading and little else.</p>
+      </div>
+      <div class="measure">
+        <h3>A vague complaint, to a finished rewrite</h3>
+        <div class="bars">
+          <span>before</span><div class="bar was"><i style="--w:100"></i><b>1,723 seconds, 25 rounds</b></div>
+          <span>now</span><div class="bar now"><i style="--w:48.1"></i><b>829 seconds, 13 rounds</b></div>
+        </div>
+        <p>The second replay above. A turn that wanders into old conversations, or thinks in circles, is told once and then bounded. One run each, so read it as what happened and not as a promise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="editor">
+    <h2>A whole editor, not a chat window with files.</h2>
+    <p class="soft">The agent works with the same tools you do, and you can do all of it yourself without asking it anything.</p>
+    <div class="shots">
+      <figure>
+        <img src="img/split.webp" width="1244" height="466" loading="lazy" alt="Spire with two files open side by side, a file tree on the left, and who last changed the current line shown beside it">
+        <figcaption>Two files side by side. Changed lines are marked in the gutter, and the line you are on says who last touched it.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/palette.webp" width="1244" height="326" loading="lazy" alt="Spire's command palette, filtered to the word comment, showing three commands and their keys">
+        <figcaption>Every command by name, with its key beside it. These are screenshots of the program, not drawings.</figcaption>
+      </figure>
+    </div>
+    <ul class="has">
+      <li><strong>Language servers</strong> for errors, go-to-definition and rename as you type.</li>
+      <li><strong>Git</strong>: stage, commit, history, and a review of what changed before it is committed.</li>
+      <li><strong>Terminals</strong> inside the window, as many as you open.</li>
+      <li><strong>A debugger</strong> with breakpoints and stepping.</li>
+      <li><strong>Search and replace</strong> across the project, with a count before you commit to it.</li>
+      <li><strong>Split panes, multiple cursors</strong>, an outline, and a list of problems.</li>
+      <li><strong>Plan first</strong>: ask for the plan before any file changes.</li>
+      <li><strong>Tool servers</strong>: connect other programs, Blender and Roblox Studio among them, and the agent can work there too.</li>
+      <li><strong>Three backdrops</strong> behind your code, or none.</li>
+      <li><strong>Updates</strong> that fetch themselves, signed, and say what changed.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="control">
+    <h2>You decide how far it may reach.</h2>
+    <p class="soft">Every session runs at one of three levels, chosen beside the message box. Spire never raises its own level.</p>
+    <ol class="levels">
+      <li><div><h3>Look</h3><p>Read, search and answer. Nothing in the project changes.</p></div></li>
+      <li><div><h3>Edit files</h3><p>Edit, move and delete inside the project. Every change shows in a diff. This is where Spire starts.</p></div></li>
+      <li><div><h3>Run commands</h3><p>Build, test and run. Commands can do anything, so this one is yours to switch on.</p></div></li>
+    </ol>
+    <blockquote>`roblox-studio__list_roblox_studios` was not run: this session is set to read and change files, but not run commands. Do the work with the tools that are allowed, or ask the person to raise what this session may do.</blockquote>
+    <p class="small">What a model is told when it reaches past its level, word for word. It gets the reason, so it asks you instead of working around it.</p>
+  </section>
+
+  <section class="wrap" id="needs">
+    <h2>What you need to run it.</h2>
+    <table>
+      <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit.</td></tr>
+      <tr><th scope="row">For a local model</th><td>A graphics card and a model file in GGUF form. More memory on the card means a larger model and a longer conversation. Spire shows what will fit, and what it will cost in speed, before it loads anything.</td></tr>
+      <tr><th scope="row">Or a service</th><td>Your own key for Anthropic, Google, or any OpenAI-compatible server, instead of a local model or beside one.</td></tr>
+      <tr><th scope="row">Installer</th><td>About 18 MB. Installs for your user only and asks for no administrator rights.</td></tr>
+    </table>
+  </section>
+
+  <div class="get" id="get">
+    <section class="wrap">
+      <h2>Get Spire.</h2>
+      <!-- TODO(owner): price, trial length, and where to buy. -->
+      <p>Spire is not open for download yet. It is in use every day and still being finished; the download opens here when it is ready, free to try first.</p>
+      <div class="acts" style="margin:1.6rem 0 2.6rem">
+        <!-- TODO(owner): the download's address. -->
+        <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows, opening soon</a>
+        <a class="button quiet" href="changes.html">See what changed lately</a>
+      </div>
+
+      <details>
+        <summary>Does my code go anywhere?</summary>
+        <p>With a local model, no: the model runs on your machine and so does everything it reads. If you choose a service, your requests go to that service under your own key, and to nobody else. This website loads nothing from anywhere but itself and keeps one thing in your browser: which backdrop you chose.</p>
+      </details>
+      <details>
+        <summary>Which models work?</summary>
+        <p>Any model in GGUF form that llama.cpp can load. Spire reads the model's own template and settings out of the file, so most work without setup, and it tells you what a model that is too large for your card would cost you.</p>
+      </details>
+      <details>
+        <summary>Will Windows warn me about the installer?</summary>
+        <p>Yes, for now. The installer is not yet signed with a Windows publisher certificate, so SmartScreen warns the first time. Updates after that are signed with Spire's own key and checked before they install.</p>
+      </details>
+      <details>
+        <summary>Is there a Mac or Linux version?</summary>
+        <p>Not yet. Spire is built for Windows first.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <!-- TODO(owner): a contact address. -->
+  <span>Spire. Made for people who want the work done on their own machine.</span>
+  <span><a href="changes.html">What changed</a></span>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
