@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-scene="tokyo-rain">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spire: your own model, working in your own editor</title>
 <meta name="description" content="Spire is a code editor with an agent built in. The agent runs on your own graphics card, reads your project, makes the change, runs the tests, and shows you each step.">
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#050506">
 <meta property="og:title" content="Spire: your own model, working in your own editor">
 <meta property="og:description" content="A code editor whose agent runs on your own graphics card and shows you every step it takes.">
 <meta property="og:type" content="website">
@@ -22,12 +22,10 @@
 -->
 </head>
 <body>
-<canvas id="backdrop" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="top">
-  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="26" height="26">Spire</a>
+  <a class="name" href="./"><img src="img/icon-32.png" alt="" width="24" height="24">Spire</a>
   <nav aria-label="On this site">
     <a href="#turn">A turn</a>
     <a href="#measured">Measured</a>
@@ -41,14 +39,27 @@
 <main id="main">
 
   <section class="hero">
-    <p class="kicker"><span class="dot"></span>A code editor with its own agent, for Windows</p>
-    <h1><span class="line">Your own model.</span><span class="line">Your own machine.</span><span class="line glow">Your own editor.</span></h1>
-    <p class="lede">Spire runs an AI agent on your graphics card. It reads your project, makes the change, runs the tests, and shows you every step. Nothing leaves your machine unless you send it.</p>
-    <div class="acts">
-      <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
-      <a class="button ghost" href="#turn">See a turn, step by step</a>
+    <canvas id="spire" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <p class="kicker">A code editor with its own agent. For Windows.</p>
+      <h1><span class="line">Your model.</span><span class="line">Your machine.</span><span class="line dim">Your editor.</span></h1>
+      <p class="lede">Spire runs an AI agent on your own graphics card. It reads your project, makes the change, runs the tests, and shows you every step. Nothing leaves your machine unless you send it.</p>
+      <div class="acts">
+        <a class="button" role="link" aria-disabled="true" tabindex="0" title="The download is not open yet">Download for Windows<small>opening soon</small></a>
+        <a class="button ghost" href="#show">Watch it work</a>
+      </div>
     </div>
+    <p class="hint" aria-hidden="true">Move your pointer. It is drawn live.</p>
+  </section>
 
+  <section class="show" id="show">
+    <h2>This is a real session.</h2>
+    <p class="soft">Three of them, shortened. The window is drawn in your browser; the steps are the ones Spire showed.</p>
+    <div class="reels">
+      <button type="button" data-reel="feature" aria-pressed="true">Add a feature, with its test</button>
+      <button type="button" data-reel="rework" aria-pressed="false">Rework what is already there</button>
+      <button type="button" data-reel="refused" aria-pressed="false">Reach further than it may</button>
+    </div>
     <div class="stage" id="stage">
       <div class="window" id="hero-window" data-window>
         <div class="w-title" aria-hidden="true">
@@ -62,22 +73,16 @@
           <div class="w-agent">
             <h3>Agent</h3>
             <div class="w-log"></div>
-            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, on this machine</span></div>
+            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">Think: high</span><span class="chip plain">35B, local</span></div>
           </div>
         </div>
         <div class="w-status" aria-hidden="true">
           <span class="path">shop/cart.py</span>
           <span class="grow"></span>
-          <span data-scene-name>Tokyo Rain</span><span class="hide-s">master</span><span class="hide-s">UTF-8</span><span class="hide-s">Spaces: 4</span>
+          <span class="hide-s">master</span><span class="hide-s">UTF-8</span><span class="hide-s">Spaces: 4</span>
         </div>
       </div>
     </div>
-    <div class="reels">
-      <button type="button" data-reel="feature" aria-pressed="true">Add a feature, with its test</button>
-      <button type="button" data-reel="rework" aria-pressed="false">Rework what is already there</button>
-      <button type="button" data-reel="refused" aria-pressed="false">Reach further than it may</button>
-    </div>
-    <p class="small centre">Three real sessions, shortened. The window is drawn in your browser; the steps are the ones Spire showed.</p>
     <p class="sr">In the first session Spire was asked to add a discount code with a test. It mapped the project, read three files, edited two, ran the tests and reported five passing. In the second it was told the grass animation was terrible; it read the code, planned, rewrote one file, edited another, and said plainly that nothing had been run. In the third it tried a Roblox Studio tool while only allowed to change files; the call was refused with the reason, and it said so instead of working around it.</p>
   </section>
 
@@ -113,7 +118,7 @@
           <div class="w-agent">
             <h3>Agent</h3>
             <div class="w-log"></div>
-            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">35B, on this machine</span></div>
+            <div class="w-box"><span class="chip" data-level>Edit files</span><span class="chip plain">35B, local</span></div>
           </div>
         </div>
         <div class="w-status" aria-hidden="true"><span class="path">shop/cart.py</span><span class="grow"></span><span class="step-of">step 1 of 5</span></div>
@@ -147,20 +152,20 @@
   </section>
 
   <section class="scenes" id="scenes">
-    <h2>Three scenes behind your code. Pick one; this page changes with it.</h2>
-    <div class="scene-cards" role="group" aria-label="The scene behind this page">
-      <button type="button" data-scene-pick="tokyo-rain" aria-pressed="true"><canvas data-mini="tokyo-rain" width="480" height="270" aria-hidden="true"></canvas><span><b>Tokyo Rain</b>Neon on wet glass, and a skyline that never sleeps.</span></button>
-      <button type="button" data-scene-pick="nexus" aria-pressed="false"><canvas data-mini="nexus" width="480" height="270" aria-hidden="true"></canvas><span><b>Nexus</b>A quiet network, with a signal crossing it now and then.</span></button>
-      <button type="button" data-scene-pick="code-rain" aria-pressed="false"><canvas data-mini="code-rain" width="480" height="270" aria-hidden="true"></canvas><span><b>Code Rain</b>Falling glyphs, for the days you want the cliché.</span></button>
+    <h2>Three scenes behind your code.</h2>
+    <p class="soft">Spire can draw one of these behind the editor while you work, or nothing at all. They part around your pointer.</p>
+    <div class="scene-cards">
+      <figure><canvas data-mini="tokyo-rain" width="480" height="300" aria-hidden="true"></canvas><span><b>Tokyo Rain</b>Neon on wet glass, and a skyline that never sleeps.</span></figure>
+      <figure><canvas data-mini="nexus" width="480" height="300" aria-hidden="true"></canvas><span><b>Nexus</b>A quiet network, with a signal crossing it now and then.</span></figure>
+      <figure><canvas data-mini="code-rain" width="480" height="300" aria-hidden="true"></canvas><span><b>Code Rain</b>Falling glyphs, for the days you want the cliché.</span></figure>
     </div>
-    <p class="small centre">These are the scenes Spire draws inside its own window, redrawn here for the browser. They part around your pointer in the program too. Or switch them off and work on plain dark.</p>
-  </section>
+      </section>
 
   <section class="editor" id="editor">
     <h2>A whole editor. The agent uses the same tools you do.</h2>
     <div class="grid">
       <article class="wide"><h3>Language servers</h3><p>Errors as you type, go to definition, find references, rename across the project. The agent reads the same diagnostics you see.</p><pre aria-hidden="true"><span class="ln">12</span>  total = <span class="err">line_totl</span>(price, qty)
-<span class="ln">  </span>          <span class="hint">^ did you mean line_total?</span></pre></article>
+<span class="ln">  </span>          <span class="hint-c">^ did you mean line_total?</span></pre></article>
       <article><h3>Git, with a review first</h3><p>Stage, commit, history, and a reading of the diff before it goes in.</p><pre aria-hidden="true"><span class="add">+7</span> shop/cart.py
 <span class="add">+16</span> tests/test_cart.py</pre></article>
       <article><h3>Terminals and a debugger</h3><p>As many terminals as you open, breakpoints, stepping, variables.</p><pre aria-hidden="true">$ pytest -q
