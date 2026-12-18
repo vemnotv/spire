@@ -92,6 +92,8 @@ body.chosen .world-down,body.away .world-down{transform:translateX(-50%)}
 /* ---- a turn, followed: the page holds still, the camera goes from thing to thing, a card says what is happening there */
 .trip{position:relative;height:600vh;height:600svh}
 .mark{position:absolute;left:0;width:1px;height:1px}
+#stop-1{top:0vh;top:0svh}#stop-2{top:100vh;top:100svh}#stop-3{top:200vh;top:200svh}#stop-4{top:300vh;top:300svh}#stop-5{top:400vh;top:400svh}#stop-6{top:500vh;top:500svh}
+h1.short{max-width:14ch}
 .trip-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .card{position:absolute;left:var(--edge);top:50%;width:min(31rem,42vw);background:var(--ivory);color:var(--ink);border-radius:1.5rem;padding:1.6rem 1.6rem 1.4rem;box-shadow:0 2.5rem 5rem rgba(8,6,24,.45);
   transform:translate(0,calc(-50% + 70vh)) rotate(4deg);opacity:0;visibility:hidden;transition:transform 1s var(--ease),opacity .5s var(--ease),visibility 0s 1s}

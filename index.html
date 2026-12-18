@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Spire: your own model, working in your own editor</title>
 <meta name="description" content="Spire is a code editor with an agent built in. The agent runs on your own graphics card, reads your project, makes the change, runs the tests, and shows you each step.">
 <meta name="theme-color" content="#1b1740">
@@ -63,7 +65,7 @@
   </section>
 
   <section class="trip" id="turn" aria-label="One turn, followed through Spire">
-    <i class="mark" id="stop-1" style="top:0svh"></i><i class="mark" id="stop-2" style="top:100svh"></i><i class="mark" id="stop-3" style="top:200svh"></i><i class="mark" id="stop-4" style="top:300svh"></i><i class="mark" id="stop-5" style="top:400svh"></i><i class="mark" id="stop-6" style="top:500svh"></i>
+    <i class="mark" id="stop-1"></i><i class="mark" id="stop-2"></i><i class="mark" id="stop-3"></i><i class="mark" id="stop-4"></i><i class="mark" id="stop-5"></i><i class="mark" id="stop-6"></i>
     <div class="trip-pin">
       <article class="card" data-stop="1" aria-labelledby="stop-h-1">
         <p class="corner"><span>A turn, from start to end</span><span>1 / 6</span></p>

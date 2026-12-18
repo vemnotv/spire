@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <base href="/spire/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nothing here: Spire</title>
 <meta name="description" content="This page does not exist.">
 <meta name="theme-color" content="#111317">
@@ -25,7 +27,7 @@
 </header>
 <main id="main" class="wrap">
   <div class="hero">
-    <h1 style="max-width:14ch">Nothing at this address.</h1>
+    <h1 class="short">Nothing at this address.</h1>
     <p class="lede">The page you asked for is not here. It may have moved, or the link may be wrong.</p>
     <div class="acts"><a class="button" href="./">Go to the front page</a><a class="button quiet" href="changes.html">See what changed</a></div>
   </div>
