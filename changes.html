@@ -26,8 +26,15 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 style="max-width:14ch">What changed.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (3db7ecd6), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (8e42df0b), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>&quot;I&#39;ll keep that in mind&quot; is no longer mistaken for a step left undone.</li>
+      <li>A tool that becomes available partway through a turn is pointed out to the model once.</li>
+      <li>Asked to make a page, the model has the tool to look at it from the first word, and no longer reads everything again before looking.</li>
+      <li>Tests that cannot run because their runner is not installed are said not to have run, instead of being called failures.</li>
+      <li>Tool servers a project names in .mcp.json are now noticed and named. None is started until you add it: spire --take-servers shows what each would run.</li>
+      <li>Asked only for a plan while it may change nothing, the model gives the plan instead of explaining why it cannot carry it out.</li>
+      <li>Changing between Look and Edit no longer has the tools read again at the next launch: each level keeps its own start.</li>
       <li>A long conversation that is summarised partway no longer has its instructions and tools read again.</li>
       <li>A plan sent with its line breaks written out is read as its separate steps.</li>
       <li>A model whose thoughts keep running to their limit thinks for half as long for the rest of that turn.</li>
