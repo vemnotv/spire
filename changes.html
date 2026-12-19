@@ -27,8 +27,15 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (b89d83dc), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (aa5ef4c1), published 18 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>When desktop control is on but the conversation&#39;s permission holds it back, the model now says so instead of saying it has no such tools.</li>
+      <li>New on the Permissions page: &quot;While working alone&quot; lets clicks at a place and program starts go ahead unattended; off unless you turn it on.</li>
+      <li>A click at a place can be allowed once for a window instead of being asked every time, until desktop control is turned off.</li>
+      <li>A place seen in a picture of a window can be clicked directly; the picture&#39;s pixels are turned into the screen&#39;s.</li>
+      <li>A window just started, or behind another, is now brought to the front reliably before it is typed into.</li>
+      <li>Text typed into another program arrives as typed; some programs had garbled it.</li>
+      <li>Desktop control no longer demands a prediction before every action: it acts, and tells the model what changed in the window.</li>
       <li>A conversation is no longer named after a tool call when a model answers the naming request with one.</li>
       <li>In the debugger, a long value stays on its own line instead of running over the variable below.</li>
       <li>Breakpoints are kept with the project and come back when it is opened again, with their conditions.</li>
