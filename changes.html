@@ -27,8 +27,11 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (8e855af3), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (20eb6ccd), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Iona&#39;s card shows her words without asterisks and backticks around them.</li>
+      <li>Iona no longer wanders off to describe the file you have open when you asked her something else.</li>
+      <li>With the web turned on (Permissions), Iona can look things up: she searches, reads the page and says where the answer came from. Off unless you turn it on.</li>
       <li>Settings: more attempts, sub-agents, workers and lending tools to other programs are on a page of their own, Helpers. Checks holds only what is checked before an answer stands.</li>
       <li>New: a project can name its own check. Mark a task &quot;check&quot;: true in .spire/tasks.json and that line is run after each answer the agent gives; if it fails, the agent is told and mends it. For projects with no test runner Spire recognises.</li>
       <li>Iona no longer types a question meant for you into the terminal.</li>
