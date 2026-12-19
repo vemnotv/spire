@@ -27,8 +27,9 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (45184cc1), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (9e42207a), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Making games: where Claude judges the pages Spire makes (Claude Code on this machine), it now also judges what was built in the engine: it is shown the agent&#39;s last picture of the scene, what you asked for and your art direction, and what it sees wrong is fixed before the answer.</li>
       <li>Settings, Tools, Game studio: Roblox Studio is now connected through the server built into Studio (turn it on in Studio: Assistant, the ... menu, Manage MCP Servers).</li>
       <li>Making games: the first time a conversation reaches into an engine, the agent is told to settle the look first, to use the engine&#39;s own mesh and material generators for anything that is not a box, and to test by playing. The look is kept in your project as .spire/art-direction.md, so every later session holds to the same one; you can write or edit that file yourself.</li>
       <li>Making games: when the agent builds something in a game engine (Roblox Studio, Blender, Unity) it now has to look at the result before it may say it is done, and fix what looks wrong.</li>
