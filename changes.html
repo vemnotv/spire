@@ -27,8 +27,9 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (cd3bc334), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (18e5bed2), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Making games: when a script is not at the path the agent guessed, it is told to find it by name instead of guessing another path.</li>
       <li>Making games: when Roblox Studio refuses something the agent sent (an edit during a playtest, code that is not valid Luau, a pattern written like a regular expression, a property that does not exist), the agent is now told what that error means and what to do, instead of being told to re-read the tool&#39;s arguments.</li>
       <li>Iona no longer ends her answers by offering more help.</li>
       <li>Making games: before the agent uses a generator that costs you money or credits, it says what it wants to generate and asks; it also searches the engine&#39;s existing assets before generating.</li>
