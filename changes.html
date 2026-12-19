@@ -27,8 +27,15 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (c353578a), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (82df07fa), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>With desktop control turned on, Iona can use your other programs as the agent can.</li>
+      <li>F4 calls Iona from the terminal too.</li>
+      <li>A line left waiting at the prompt is abandoned before another is typed there, so it never runs as the front of the next.</li>
+      <li>A command that cannot be taken back (git push, a forced reset, a publish) is typed into the terminal and left for your own Enter. Iona does not run it, and the keyboard stays where you had it.</li>
+      <li>Her name is caught at the end of what is said as well as the start (&quot;what does this do, Iona?&quot;), and is not taken from the middle of a sentence about something else.</li>
+      <li>Iona&#39;s own voice, the room, and the word &quot;stop&quot; are no longer taken for something said to her; &quot;stop&quot; stops her.</li>
+      <li>Iona speaks as she writes: her answer is said sentence by sentence while it arrives, not once it is finished.</li>
       <li>New on the Hosting page: &quot;Free to start with&quot; fills in the form for Groq, Google AI Studio, OpenRouter or Cerebras; you paste your own key.</li>
       <li>New on the Agent page, &quot;The assistant&quot;: &quot;Speaks and listens&quot;. On, Iona hears her name through the microphone and says her answers aloud; speech is made and heard on this machine. The first time, it fetches 431 MB. Off unless you turn it on.</li>
       <li>Iona can be asked on a server of her own: Hosting, a server&#39;s Details, &quot;The assistant&quot;. Otherwise she is asked where the chat is.</li>
