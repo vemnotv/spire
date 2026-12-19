@@ -27,8 +27,11 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (dbe8c039), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (45184cc1), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Settings, Tools, Game studio: Roblox Studio is now connected through the server built into Studio (turn it on in Studio: Assistant, the ... menu, Manage MCP Servers).</li>
+      <li>Making games: the first time a conversation reaches into an engine, the agent is told to settle the look first, to use the engine&#39;s own mesh and material generators for anything that is not a box, and to test by playing. The look is kept in your project as .spire/art-direction.md, so every later session holds to the same one; you can write or edit that file yourself.</li>
+      <li>Making games: when the agent builds something in a game engine (Roblox Studio, Blender, Unity) it now has to look at the result before it may say it is done, and fix what looks wrong.</li>
       <li>If Iona says something is done when it was not, she is corrected before you see it; if she says it again, her card says plainly that nothing changed.</li>
       <li>Iona can change a few settings when asked: the size of the text, word wrap, the dark or light look, the sound when a turn ends, and which voice is hers. Permissions, desktop control, the web and your servers stay yours to change; she can stop speaking or listening when told, and only you can turn them on.</li>
       <li>When Iona cannot answer, her card gives the reason plainly and names her server.</li>
