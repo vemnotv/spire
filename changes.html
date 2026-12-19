@@ -27,8 +27,10 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (8a3b390f), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (045c551a), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Iona no longer ends her answers by offering more help.</li>
+      <li>Making games: before the agent uses a generator that costs you money or credits, it says what it wants to generate and asks; it also searches the engine&#39;s existing assets before generating.</li>
       <li>Making games: what the engine&#39;s generators make for your project is written down in .spire/made.jsonl, and later sessions are told to copy what is already there instead of generating it again.</li>
       <li>Making games: a script the agent changes in the engine has to be played, and its output read, before the agent may say it works.</li>
       <li>Making games: where Claude judges the pages Spire makes (Claude Code on this machine), it now also judges what was built in the engine: it is shown the agent&#39;s last picture of the scene, what you asked for and your art direction, and what it sees wrong is fixed before the answer.</li>
