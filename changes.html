@@ -27,8 +27,60 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (8f7c0e35), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (c66d36fa), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Hangs: when the window is held for a long moment, the log now says where in Spire it was held.</li>
+      <li>Debugger: stepping at a program that has hung no longer freezes the window; Stop can always be pressed.</li>
+      <li>Models: the agent is now told more of what is wrong with what it built, each with the number to change: two differently painted faces in one plane that will flicker, a part pasted and never moved, a left and right that are nearly a pair and not quite, a model built beside its own origin, and in motion a bone that snaps round in one frame, skin torn into a sheet, a part driven under the ground.</li>
+      <li>Models: a new shape, the wedge (a ramp; a gable), which goes to Roblox as a wedge part.</li>
+      <li>Buildings: Create has &quot;Start a building&quot;. A cottage, house, townhouse, shop, warehouse or tower is worked out with real window and door openings, floors, stairs that reach each storey, a roof, inner walls, lamps and furniture, and written into the project with a .rbxmx beside it whose every wall, stair and door is a Roblox part. The agent builds one from a line (kind, size, storeys, roof, colours) and is told where its floors, lamps and door hinges are.</li>
+      <li>Photos: two more sliders. Sharpness makes a soft photograph crisper, or softer the other way; Vignette holds the corners back, or lifts them, and leaves the middle as it was.</li>
+      <li>Chat: Stop pressed after a turn has ended no longer writes &quot;asked it to stop&quot;; starting again from an earlier question keeps what you were typing; a question that could not be sent no longer answers the plan&#39;s card; the working row keeps counting the reply when a note is written under it.</li>
+      <li>Roblox: the agent can upload one file of the project (a picture, a sound, a model) to Roblox with your own API key, once a key and a creator are set in Settings. You are asked before every upload; the key is kept in Windows Credential Manager, sent only to Roblox, and never logged. A file already uploaded and unchanged answers with the id it has.</li>
+      <li>Photos: four new sliders over a picture. Warmth and Tint set the colour of the light (white balance) without changing how bright the picture is; Highlights and Shadows move the bright end or the dark end alone.</li>
+      <li>Roblox: the material and part-shape numbers Spire writes are now checked against Roblox&#39;s own table.</li>
+      <li>Terminal: a program that prints without stopping no longer freezes the window; its output is drawn a piece a frame and ctrl-c reaches it.</li>
+      <li>A language server that prints a line before it starts speaking is no longer dropped, and one that only prints a log is ended with a reason instead of filling memory.</li>
+      <li>Signature help: the parameter you are on is the one lit, also when its name appears earlier in the signature.</li>
+      <li>Completions: a snippet with an escaped brace, a variable such as the selected text, or a choice holding a comma is now inserted as it is meant.</li>
+      <li>Language servers: an edit to the end of a line in a file with Windows line endings no longer leaves that line with a bare line feed.</li>
+      <li>Language servers: files on a network share or inside WSL now get their diagnostics, go-to-definition and the rest; before, what a server said about them matched no open file.</li>
+      <li>Language servers: typing is no longer held up by a server that is slow to read or has stopped reading; such a server is ended and started again. A server that asks which folders are open is told them.</li>
+      <li>Workers share notes: what one has found is there for the next, and for the lead.</li>
+      <li>A model leading a chat on one server can hand a task to Claude Code as a worker, where Claude Code is installed. Settings has a switch that keeps Claude Code for your own chats. /context lists what the workers read and wrote on each server, and what that cost where a price is known.</li>
+      <li>A key typed for a server that then could not be added is no longer left in Windows Credential Manager, and a new server cannot write over a key another server keeps under the same name.</li>
+      <li>Iona, called by name while she is speaking, stops and stays stopped: she no longer takes up the rest of her answer over you.</li>
+      <li>A model painted with a surface (brick, planks, rock and the rest, or one you describe) carries its colour, normal map and finish into the .glb; written for Roblox, its maps are saved beside it with what to do with them in Studio.</li>
+      <li>Spire makes levels: a level is models made here set out as a place to play, with a ground, a sky, lights and a place to begin; fifty trees are one line, and a middle can be kept clear. It is written for Roblox as one file to drag into Studio (every copy a model of parts, a spawn, lights, and a script that sets the sky) and for Godot as a scene of the models&#39; own files. Create: Model offers a forest clearing to start from, written with its Roblox file beside it, and a saved level opens drawn from a corner and from above.</li>
+      <li>Codex&#39;s program is looked for once and remembered, as Claude Code&#39;s is, instead of at every question and every time the model picker is drawn.</li>
+      <li>A server that checks a worker&#39;s change is told which files were left out of the diff for length, not only how many.</li>
+      <li>In the project&#39;s symbol list, a name you arrowed to stays chosen when a second language server&#39;s answers arrive.</li>
+      <li>A sound or tune stops when its tab is closed, and a closed effect stops being played.</li>
+      <li>The window no longer waits on the disk at every tab opened, closed or switched to, or terminal opened: which tabs are open is now written down in the background. On a busy disk this held the window for half a second at a time.</li>
+      <li>The agent is told which file a compiler&#39;s note is about when it is not the file with the error.</li>
+      <li>Replace All without regard to case no longer turns exact in a file that holds a letter like &#196;&#176;.</li>
+      <li>Source control: an amend cannot be started twice by a second press; a deleted file&#39;s row opens the file as last committed, to read.</li>
+      <li>Find bar: Enter in the replacement box replaces the match you are on.</li>
+      <li>Editor: typing a closing bracket before one already there types it when the line needs it.</li>
+      <li>Editor: Backspace with several carets keeps the caret that had nothing to delete; a search hit or go-to-line inside folded text opens the fold; up and down from a selection move a line; the column is kept by what you see, not by bytes; ctrl-backspace stops at the start of its line.</li>
+      <li>Deleting a file in the tree leaves the highlight on the row beside it; closing several tabs with unsaved work closes the ones asked about even if a tab opened meanwhile.</li>
+      <li>A folder reached through a link shows as a folder in the file tree.</li>
+      <li>The window no longer holds while Replace All writes a project&#39;s files, while the file tree re-reads a large folder, or for a file over 256 KiB being opened; the keys drawn on buttons are no longer read from the settings file at every frame.</li>
+      <li>Nine more lists keep the chosen row in sight (symbols, references, fixes, recent projects, languages, tasks, bookmarks, history), take a press on a row, and say so when nothing matches.</li>
+      <li>A tune made in Spire says what it is when opened: its tracks, tempo and whether it loops.</li>
+      <li>Spire makes game textures: Create: Model offers brick, cobblestone, planks, grass, sand, rock, rusted metal, brushed metal, roof tiles and concrete. Each tiles with no seam and is written with its normal map, roughness and metalness, and the recipe beside it. The agent makes surfaces of its own the same way, and a saved one opens as its picture.</li>
+      <li>The lead is told what each of your servers can do (its window, whether it sees pictures, whether it thinks) when it chooses where a task goes, and Claude Code is told tasks can go to your other servers.</li>
+      <li>The agent&#39;s workers can be checked: a task handed to a worker can name a second server to read the work before its changes come into the project. What does not pass stays out, with the reasons, until you or the lead bring it in. The worker&#39;s row shows who checked it and what they found.</li>
+      <li>Spire makes game music: Create: Model offers a menu theme, a level loop, a boss theme, a victory jingle, a game-over sting and a shop tune. Each loops with no gap and is written as a .wav with its notes beside it. The agent writes tunes of its own the same way.</li>
+      <li>Editor: a search from the top of a file starts on the first match, and typing in the find box no longer moves on a match with each letter.</li>
+      <li>Editor: text pasted from another Windows program no longer carries a stray return at each line&#39;s end.</li>
+      <li>Editor: arrows and page keys step over folded text instead of resting inside it.</li>
+      <li>Editor: a double click takes the word under it and no more; dragging back from a double-clicked word keeps that word.</li>
+      <li>Editor: moving a line with alt-up or alt-down next to a blank line no longer deletes the blank line.</li>
+      <li>Chat: a recalled question you changed is kept when you press the arrow again; going back in a conversation closes cards and removes &quot;Continue&quot; and &quot;Try again&quot; that belonged to what was cut.</li>
+      <li>Chat: a note written while a reply streams no longer makes the reply start again under it.</li>
+      <li>Chat: a tool card no longer says &quot;running&quot; for ever when its turn ended without an answer for it.</li>
+      <li>Chat: Stop takes back a question handed to the running turn instead of asking it the moment the turn ends.</li>
       <li>Source control: Delete on a new folder&#39;s row says it is a folder and that everything in it goes.</li>
       <li>3D models made here can have shapes that blend (a blink, a smile, a bulge): written as real morph targets any engine plays, keyed in clips, read from models made elsewhere, and kept in lighter copies.</li>
       <li>Settings: a refusal (&quot;is not a column&quot;) goes away once the field reads again, and a form whose write was refused keeps what you typed.</li>
