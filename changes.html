@@ -27,8 +27,31 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (4f18a165), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (8f7c0e35), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Source control: Delete on a new folder&#39;s row says it is a folder and that everything in it goes.</li>
+      <li>3D models made here can have shapes that blend (a blink, a smile, a bulge): written as real morph targets any engine plays, keyed in clips, read from models made elsewhere, and kept in lighter copies.</li>
+      <li>Settings: a refusal (&quot;is not a column&quot;) goes away once the field reads again, and a form whose write was refused keeps what you typed.</li>
+      <li>Problems: a press on a note that points into another file opens that file.</li>
+      <li>The outline of another file opens at its top, not where the last file&#39;s was scrolled.</li>
+      <li>Quick-open and the command palette keep the chosen row in sight as you arrow down, and a new query starts from the top of its list.</li>
+      <li>A chat on a paid provider (Anthropic, OpenAI, Google) is now told it is on one. It never was in the window, so it was not offered its explore and research helpers, its changes were not read a second time, and its turn had no last round.</li>
+      <li>Files: picking a row up to drag it no longer opens it; Right on an open empty folder stays on the folder.</li>
+      <li>Project search asks for two characters instead of saying &quot;No matches.&quot; for one, and stops the search it was running when the box is cut short.</li>
+      <li>Find bar: Replace no longer acts on a search the box no longer holds, and a complaint about a replacement goes away once it is put right.</li>
+      <li>Closing a split keeps its tabs as they are, with what was typed and not saved. It used to reopen them from disk.</li>
+      <li>Search and replace with a pattern replaces what the search showed, a line at a time. It used to run over line endings, and in a file with Windows line endings an end-of-line pattern replaced nothing.</li>
+      <li>Review: a second change of the same size to the same file is shown, instead of the first one staying on screen.</li>
+      <li>Source control: staging a file while a push is still out no longer gives Push and Commit back early.</li>
+      <li>Source control: arrowing through the changed files, or through the branches in the branch picker, keeps the chosen row in sight; a press on a branch in the picker switches to it.</li>
+      <li>Source control: a commit with nothing staged says so, instead of &quot;not committed: On branch main&quot;.</li>
+      <li>Source control: Stage, Unstage and Discard on a file whose name has brackets (pages/[id].tsx) act on that file only. Discard could throw away changes to other files.</li>
+      <li>Source control: Unstage works in a repository that has no commit yet.</li>
+      <li>Iona: a voice download that died no longer shows &quot;Getting Iona&#39;s voice and ears&quot; for ever.</li>
+      <li>Iona: with no model given and the chat never opened, she says how to give her a model instead of showing a connection error.</li>
+      <li>Iona: a turn that ends with no words now says &quot;Done.&quot; or asks you to say it another way, instead of ending in nothing.</li>
+      <li>Iona: a long request begun while she listens is taken, even when it ends after her eight seconds; &quot;Hearing you&quot; stays up while you are still speaking.</li>
+      <li>Opening a terminal no longer holds the window while its shell starts: the shell is started in the background and what you type in the meantime is kept for it.</li>
       <li>Selecting text in the chat by dragging above the conversation now scrolls at once from the end of a conversation (it used to wait over a second).</li>
       <li>Opening a 3D model no longer freezes the window for a moment: it is drawn in the background and appears when ready.</li>
       <li>A .wav opened in Spire is drawn (its wave over its spectrum) with Play over it, instead of being described as a file that is not text.</li>
