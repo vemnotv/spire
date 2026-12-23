@@ -27,8 +27,30 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (9a5088c3), published 22 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (5e68f56e), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A .glb with a pattern on it (wood, scales, brick) opens in its colours instead of white.</li>
+      <li>Pictures made in Create: Picture are kept out of git unless you say otherwise.</li>
+      <li>Flipbooks: a particle effect is written as a square sheet of frames on a transparent ground, for an engine to play on one card.</li>
+      <li>Sprite sheets for flat games: any model, standing or playing a clip, is drawn from the front, left, right and back at one scale on a transparent ground and saved as a .png beside it.</li>
+      <li>Blocky models from letters: the agent can build voxel creatures and props as layers of text, each letter a block of a colour, and only the faces you can see are made.</li>
+      <li>A model from elsewhere (an asset pack, Blender, another tool) is drawn with its bones and its own animations: the agent can look at any of its clips as frames, film one, and tell you what the file holds. Before, only its shape at rest was read.</li>
+      <li>Iona has an icon by the clock: talk to her, stop her listening, open Spire or quit from there. Her window shows what she heard above what she answered, says what she did (&quot;Opened the terminal&quot;) instead of &quot;Done&quot;, and lists what you can say when you ask &quot;what can I say&quot;.</li>
+      <li>Two messages from Codex in a row are both kept; the second used to replace the first.</li>
+      <li>Send now works for Codex and other agents, not only Claude Code: it stops the turn and asks your queued question next in the same conversation. An agent that offers its own levels of effort shows them on the effort dial. A question Codex asks while it works is a card you can answer.</li>
+      <li>Create: Picture, a tab where you make pictures yourself: type what you want, choose square, wide or tall, watch it draw, change it or draw it again, then copy it, show it in the project or give it to the agent.</li>
+      <li>Click a .glb in the file tree and Spire draws it from four sides with its size and triangle count, where it used to say only that it was a 3D model.</li>
+      <li>Particle effects (fire, smoke, sparks, magic) described once, played here and shown as frames, and written out as a Roblox model file. The Roblox file has not yet been tried in Studio.</li>
+      <li>Rigs and animation without the work: a ready two-legged or four-legged skeleton in one line, ready walk, run, idle, wave and jump, a hand or foot put at a place and the limb worked out for it, the skin bound to the bones by itself, and a film of the model turning or moving that plays in a Spire tab.</li>
+      <li>Make 3D models in Spire itself: ask the agent for a model and it builds one here, with no other program, from parts, soft sculpted forms (bodies, creatures), materials with wood, stone, brick or scale patterns, and paint. It is shown its own work from four sides after every change, told by name what is wrong (a part left in the air, sunk in the floor, inside out), and saves a .glb that every engine imports, with its recipe beside it so any part can be changed later by name.</li>
+      <li>Click without asking: a new switch on Settings, Permissions. On, the model clicks, scrolls and starts programs in your other apps without asking you each time, for as long as Use my other apps is on. It still asks before a press named delete, send, pay or the like. Off unless you turn it on, and a model cannot turn it on itself.</li>
+      <li>Claude Code&#39;s sub-agents use less of your plan: every session is told to give each sub-agent a budget (a small context, few steps, short reports), to start a few at a time, and to start a fresh one from a short handover instead of continuing one that has grown large.</li>
+      <li>Iona answers in any project: a project whose own Claude Code settings set variables or plugins no longer stops her with &quot;could not answer&quot;. She now runs from a folder of her own and reaches your project through her own tools.</li>
+      <li>Ghost text and edit predictions no longer ask a local address that is not there while Claude Code, Codex or another agent answers the chat.</li>
+      <li>Less of the internals in the chat: turn footers say plain time and cost, the agent&#39;s opening line is shown only when the model or mode is not what you asked for, and a note about limits names a button only where that button is.</li>
+      <li>After a turn is cut off (the round limit, a repeating model, or Stop) there is a Continue button that carries on from where it was, instead of only one that undid the work.</li>
+      <li>What you have typed in the chat box stays there when you press Try again, Ask again or go back; a question and the pictures or files put with it now travel together, queued or asked again.</li>
+      <li>The model picker shows each model&#39;s name whole again: the names had been squeezed to a letter or two by the words beside them, and a local model&#39;s name now has a line of its own with its size, speed and window under it.</li>
       <li>Downloads (models, the engine, Iona&#39;s voice, pictures, updates) no longer hang for ever when the connection goes silent; they stop and can be resumed.</li>
       <li>The first screen offers Claude Code and Codex when they are installed, instead of saying the agent cannot work without a local model.</li>
       <li>/clear, or clicking a past conversation, while the agent is working now opens a new chat beside it instead of doing nothing.</li>
