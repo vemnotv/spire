@@ -27,8 +27,31 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (b7fa0505), published 19 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (9a5088c3), published 22 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Downloads (models, the engine, Iona&#39;s voice, pictures, updates) no longer hang for ever when the connection goes silent; they stop and can be resumed.</li>
+      <li>The first screen offers Claude Code and Codex when they are installed, instead of saying the agent cannot work without a local model.</li>
+      <li>/clear, or clicking a past conversation, while the agent is working now opens a new chat beside it instead of doing nothing.</li>
+      <li>Claude Code and Codex conversations get proper titles, and their notes are kept.</li>
+      <li>Write commit message and Rewrite selection now work whichever agent the chat is on (Claude Code, Codex, an ACP agent or a local model), not only a local model.</li>
+      <li>Settings, Models, Set up pictures: one press fetches what Spire draws pictures with, sized to your computer, so the agent can make and edit pictures here with nothing sent anywhere.</li>
+      <li>Settings is redesigned: nine pages by what you came to do (General, Appearance, Editor, Terminal, Models, Agent, Iona, Permissions, Tools) and the shortcuts list; each setting is one clear line with its control at the edge and Details under it; rarely used settings are folded away; Iona has a page of her own.</li>
+      <li>New: spire --faults reads Spire&#39;s log and counts what went wrong, by kind.</li>
+      <li>Agents run over ACP: their cost and their own slash commands are shown; an agent whose program has been removed is no longer offered.</li>
+      <li>When the model server stops or is too big for the graphics card, the message now says so in plain words and where to fix it.</li>
+      <li>A day&#39;s backup is no longer cancelled by one file that was being written at that moment.</li>
+      <li>The window no longer stops for seconds at a time when the graphics card is busy.</li>
+      <li>Send now: a message sent while the agent is working can be put in front of it at once instead of waiting for the turn to end.</li>
+      <li>Settings, Accounts: a new Claude account can be added and signed in from Spire, and a chat carries on after you switch accounts.</li>
+      <li>Sub-agents an agent starts (Claude Code&#39;s and Codex&#39;s) each have a card of their own, from start to report.</li>
+      <li>The model list for Claude Code now comes from Claude Code itself, so new models (Opus 5.6, Sonnet 5.6) appear without an update; Codex has its own models and effort levels.</li>
+      <li>What you say to Iona while she is working is asked when she has finished, not dropped.</li>
+      <li>Iona starts thinking while you are still speaking, and makes her next sentence while the current one plays, so answers come sooner.</li>
+      <li>Iona remembers what you tell her about yourself between days, and says when the coding agent is done or needs you, if you are not looking at it.</li>
+      <li>Iona can find and run any of Spire&#39;s commands, change any setting, read the terminal, the problems and the changes, and run a task; she asks before anything that cannot be taken back, and a spoken yes is not taken for those: you press it.</li>
+      <li>Iona makes a sound when she hears her name, when she has understood, when she is done and when something went wrong (Settings can turn the sounds off).</li>
+      <li>Iona does the plain things at once, without asking a model: the time and date, a timer, the volume, play and pause, next track, opening a program or a site, locking the computer, saving, tabs, zoom, text size, dark or light, &quot;say that again&quot;, &quot;slower&quot;, &quot;stop&quot;.</li>
+      <li>Iona is somebody on the computer now, not a box in the chat: hold her key (Ctrl+Alt+Space, changeable in Settings) in any program and speak; away from Spire she shows in a small window of her own that never takes the keyboard.</li>
       <li>Making games: in a long session the agent is reminded how to work in the engine (your art direction, generators first, look after building) each time the conversation is summarised, so it does not drift back to building blind.</li>
       <li>Making games: when a script is not at the path the agent guessed, it is told to find it by name instead of guessing another path.</li>
       <li>Making games: when Roblox Studio refuses something the agent sent (an edit during a playtest, code that is not valid Luau, a pattern written like a regular expression, a property that does not exist), the agent is now told what that error means and what to do, instead of being told to re-read the tool&#39;s arguments.</li>
