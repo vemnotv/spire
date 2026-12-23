@@ -27,8 +27,14 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (5e68f56e), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (86a18b41), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Blocky (voxel) models carry their colours as a small picture, so they keep them in every engine and viewer, not only the ones that read colours at the vertices.</li>
+      <li>The log no longer reports a late frame every second while the pointer moves over a window that is not changing.</li>
+      <li>Iona&#39;s microphone can be chosen: Settings, Iona lists the microphones Windows has. Before, only the one Windows calls the default was ever opened, and when that was not the one you speak into she heard only silence; her message now says so and where to choose.</li>
+      <li>More ready motions: two-legged characters attack, get hurt, fall and cheer; four-legged creatures jump, bite, flinch and fall on their side.</li>
+      <li>Iona answers a quick question in writing while she is busy: &quot;what time is it&quot; typed during a turn is shown under her card as well as spoken.</li>
+      <li>An agent run over ACP keeps the effort level you chose on the dial: it is written to the settings for that agent and asked for again at the next launch.</li>
       <li>A .glb with a pattern on it (wood, scales, brick) opens in its colours instead of white.</li>
       <li>Pictures made in Create: Picture are kept out of git unless you say otherwise.</li>
       <li>Flipbooks: a particle effect is written as a square sheet of frames on a transparent ground, for an engine to play on one card.</li>
@@ -40,7 +46,7 @@
       <li>Send now works for Codex and other agents, not only Claude Code: it stops the turn and asks your queued question next in the same conversation. An agent that offers its own levels of effort shows them on the effort dial. A question Codex asks while it works is a card you can answer.</li>
       <li>Create: Picture, a tab where you make pictures yourself: type what you want, choose square, wide or tall, watch it draw, change it or draw it again, then copy it, show it in the project or give it to the agent.</li>
       <li>Click a .glb in the file tree and Spire draws it from four sides with its size and triangle count, where it used to say only that it was a 3D model.</li>
-      <li>Particle effects (fire, smoke, sparks, magic) described once, played here and shown as frames, and written out as a Roblox model file. The Roblox file has not yet been tried in Studio.</li>
+      <li>Particle effects (fire, smoke, sparks, magic) described once, played here and shown as frames.</li>
       <li>Rigs and animation without the work: a ready two-legged or four-legged skeleton in one line, ready walk, run, idle, wave and jump, a hand or foot put at a place and the limb worked out for it, the skin bound to the bones by itself, and a film of the model turning or moving that plays in a Spire tab.</li>
       <li>Make 3D models in Spire itself: ask the agent for a model and it builds one here, with no other program, from parts, soft sculpted forms (bodies, creatures), materials with wood, stone, brick or scale patterns, and paint. It is shown its own work from four sides after every change, told by name what is wrong (a part left in the air, sunk in the floor, inside out), and saves a .glb that every engine imports, with its recipe beside it so any part can be changed later by name.</li>
       <li>Click without asking: a new switch on Settings, Permissions. On, the model clicks, scrolls and starts programs in your other apps without asking you each time, for as long as Use my other apps is on. It still asks before a press named delete, send, pay or the like. Off unless you turn it on, and a model cannot turn it on itself.</li>
