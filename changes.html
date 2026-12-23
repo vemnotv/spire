@@ -27,8 +27,42 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (86a18b41), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (4f18a165), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Selecting text in the chat by dragging above the conversation now scrolls at once from the end of a conversation (it used to wait over a second).</li>
+      <li>Opening a 3D model no longer freezes the window for a moment: it is drawn in the background and appears when ready.</li>
+      <li>A .wav opened in Spire is drawn (its wave over its spectrum) with Play over it, instead of being described as a file that is not text.</li>
+      <li>Spire makes game sound effects itself: Create: Model offers a coin, a jump, a laser, a hit, an explosion, a power-up, a menu blip and a footstep. Hear one, then one press writes it into the project&#39;s sounds folder as a .wav with its description beside it. The agent can make others from a description, and a few that differ slightly (for footsteps and hits). Nothing else has to be installed.</li>
+      <li>Create: Model also offers effects to start from: a campfire, sparks, smoke, a magic burst, an explosion and snow. One press writes it into the project&#39;s effects folder and opens it playing.</li>
+      <li>The Review page no longer says &quot;nothing has been changed&quot; twice when it is empty.</li>
+      <li>The agent can write an effect as a Godot 4 scene (.tscn) that needs no other file: put it in the Godot project and drag it into a scene.</li>
+      <li>A particle effect the agent saved (a file ending .effect.json) opens as the effect itself: six moments of it, with Play to watch it where it stands. The same strip writes it out for Roblox, for Godot, or as a flipbook any engine can play. Ctrl+Shift+V shows its source.</li>
+      <li>The command palette keeps useful commands at the top after you have used one, instead of falling back to an alphabetical list.</li>
+      <li>Opening a file and showing the start page no longer wait on the disk for things that can be found in the background (the file&#39;s history, the project&#39;s test runner, whether a model is installed).</li>
+      <li>Opening and closing panels, resizing them or moving the window no longer waits on the disk: on a busy machine each used to freeze the window for a moment.</li>
+      <li>A window that was minimised and then maximised (or brought back after a display change) no longer shows only its old top-left area.</li>
+      <li>The start page offers Make a picture and Make a 3D model, and both have shortcuts (Ctrl+Alt+I and Ctrl+Alt+3).</li>
+      <li>The strip over a 3D model has Lighter copies: one press writes three lighter versions beside it. A character from an asset pack keeps its skeleton and animations when Spire writes it out again.</li>
+      <li>Iona no longer says the microphone may be muted just because the room was quiet for a few seconds (a headset that gates noise gives pure silence between words). She says it only when you call her with her shortcut and no sound at all comes through.</li>
+      <li>The agent can make lighter copies of any 3D model for use far from the camera (levels of detail): ask for it and files named .lod1.glb, .lod2.glb appear beside the model, keeping its materials, bones and animations, with a picture comparing them.</li>
+      <li>Create: Model has a box to describe a model that is none of the ready ones. What you write is put in the agent&#39;s box as a full request, ready to send.</li>
+      <li>Selecting text in the chat follows the mouse anywhere: hold the drag above or below the conversation and it scrolls under the selection, so an answer longer than the panel can be selected in one go. Letting go between paragraphs or outside the panel ends the drag.</li>
+      <li>A selection dragged out of the terminal keeps going: hold it above the terminal and the history comes back under it, so you can select more than a screen of output with the mouse. Letting go outside the terminal still copies when copy on select is on, and a full-screen program is told the button came up.</li>
+      <li>Dragging a selection past the top or bottom of the editor scrolls the text, faster the further out, so you can select to somewhere off the screen with the mouse. Letting go outside the editor is noticed; before, links and hovers stayed dead until the next click.</li>
+      <li>A crop dragged out with the mouse is applied by its Crop button: before, pressing the button threw the rectangle away.</li>
+      <li>Opening a file no longer waits for its copy in the local history to be written: on a busy disk that held the window for over a second.</li>
+      <li>A picture with an edit in it no longer costs its whole size in graphics memory again at every frame its tab draws.</li>
+      <li>The shape tool writes Roblox files: a model of blocks, boxes, balls and cylinders becomes anchored Parts in its colours (.rbxmx), and a saved effect becomes ParticleEmitters. These are checked against Roblox&#39;s own format but have not been opened in Studio yet.</li>
+      <li>In a Rojo project, Luau&#39;s server is told when sourcemap.json or .luaurc is rewritten by another program, so what it knows of the game stays current while rojo runs.</li>
+      <li>Luau has a language server: errors, completion and Roblox&#39;s own classes in .luau files, and in .lua files inside a Rojo project. It is fetched the first time such a file is opened, with Roblox&#39;s types and documentation.</li>
+      <li>A walk cycle in a model made elsewhere is played and filmed as the loop it is, instead of with its first frame twice.</li>
+      <li>Models written as .gltf (with their bytes and pictures beside them) and as .obj (with their .mtl colours) open drawn, like a .glb; ctrl-shift-v shows the text. The agent&#39;s shape tool looks at them, films them and draws sprites from them too.</li>
+      <li>A model&#39;s motions are played in its own tab: press one on the strip over it, and press it again to stop. It plays from wherever the model is turned to.</li>
+      <li>When the agent changes a model, its open tab shows the change at once, still turned and painted the way you left it.</li>
+      <li>Click a part of a model to pick it out: its name is shown, and &quot;Ask to change it&quot; puts the model and the part in the agent&#39;s box, so you can have a part changed without knowing what it is called.</li>
+      <li>A strip over a model stands it on a side, paints it lit, as clay, as its triangles or with its bones showing, and brings the camera nearer or further.</li>
+      <li>A 3D model&#39;s tab is no longer a still picture: drag it to turn the model and see it from anywhere.</li>
+      <li>Create: Model, in the command palette: a tab of ready-made models (a character that walks, a creature, a blocky figure, furniture), each drawn. &quot;Make it here&quot; writes one into the project&#39;s models folder and opens it, with nothing else installed.</li>
       <li>Blocky (voxel) models carry their colours as a small picture, so they keep them in every engine and viewer, not only the ones that read colours at the vertices.</li>
       <li>The log no longer reports a late frame every second while the pointer moves over a window that is not changing.</li>
       <li>Iona&#39;s microphone can be chosen: Settings, Iona lists the microphones Windows has. Before, only the one Windows calls the default was ever opened, and when that was not the one you speak into she heard only silence; her message now says so and where to choose.</li>
