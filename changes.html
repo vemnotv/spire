@@ -27,8 +27,13 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (b82d9b8e), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (fe8f0220), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>The first save of a new conversation no longer pauses the window on a slow disk.</li>
+      <li>The start page no longer pauses the window to read the list of recent projects.</li>
+      <li>Files another agent changes show in the tree and the open tabs when its turn ends.</li>
+      <li>What the language servers say about a file Codex has just changed is handed to it while it works.</li>
+      <li>Codex and the other agents (Cursor, OpenCode, Gemini and the rest) are now held to the same check as Claude Code when they finish: if the files they changed still have errors, or the project&#39;s tests fail, they are asked to go on, once.</li>
       <li>When the agent&#39;s use of your other programs is declined or fails, the log now says which kind of refusal it was.</li>
       <li>A Codex too old for any of this is run as before.</li>
       <li>A tool server in Codex&#39;s own configuration that fails to start is said once, with why.</li>
