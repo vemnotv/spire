@@ -27,15 +27,17 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (3cfb9e7b), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (8f7162c8), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Calling Iona by name no longer stalls the window while tools she never uses look through the project&#39;s folders.</li>
+      <li>Teaching Iona your voice no longer leaves you waiting after you have read to her: what she needs to keep a voice is loaded while she listens. On a busy computer the wait had been long enough that she gave the lesson up.</li>
       <li>If Iona begins a lesson in your voice and it does not finish, she says so after 45 seconds and can be asked again.</li>
       <li>When Windows refuses Spire memory, Spire now asks again for up to three seconds before giving up, so a shortage that lasts a moment stalls it instead of ending it. Its log says how much it had asked for, what it held itself, and whether the memory came.</li>
       <li>The first time Iona is spoken to in a new setup, the window no longer stalls while her instructions are written.</li>
       <li>Spire no longer reads every saved conversation whole, over and over, while a phone is on its page or the list of past conversations is opened: a conversation that has not changed is not read again. With long conversations this was hundreds of megabytes made and thrown away four times a minute.</li>
       <li>When Windows runs out of memory and Spire has to stop, the last line of its log now says how much Spire itself held and how much the machine had left, so a crowded machine and a fault in Spire can be told apart; and while Spire runs, its log says what it holds whenever that has grown by a quarter.</li>
       <li>Settings, Agent, Iona now says whether she has been taught your voice, and so does spire --doctor --iona.</li>
-      <li>The first time you teach her your voice, 79 MB are fetched. On a computer that is busy the lesson can take too long; she then says she did not get your voice and can be asked again. The next build loads what she needs while she listens. The recording of your voice stays on this computer and is sent nowhere; &quot;forget my voice&quot; deletes it.</li>
+      <li>The first time you teach her your voice, 79 MB are fetched. The recording of your voice stays on this computer and is sent nowhere; &quot;forget my voice&quot; deletes it.</li>
       <li>Iona can learn your voice. Say or type &quot;learn my voice&quot; to her and read aloud for eight seconds; from then on she listens for you and leaves other people&#39;s talk, or a television, out of what she takes as said to her. Counted with her own voices as stand-ins: a request over somebody talking nearly as loud as you was hers about half the time, where before it never was. With recordings of two people, one reading over the other just as loud was written word for word.</li>
       <li>Called over a television or somebody talking quietly across the room, Iona a little more often takes just your request, and what she takes ends when you stop. It helps only with talk well under your voice; with somebody nearly as loud as you she is still not reliable.</li>
       <li>&quot;Iona, what time is it&quot; said in one breath is now understood when her name&#39;s sound is caught: her hearing writes it &quot;I own a what time is it&quot;, and those first words are taken as her name instead of as part of the question.</li>
