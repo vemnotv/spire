@@ -27,8 +27,24 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (c66d36fa), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (5b1c812c), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A builder of any size reaches Studio in one line: while Spire runs it serves what it wrote for Roblox on this machine only, and the tool&#39;s answer gives the line that fetches and runs it.</li>
+      <li>Claude Code inside Spire is told that Spire&#39;s shape tool makes buildings, trees, props, creatures, gear and levels from a few words, and that each comes with a script it can run in Studio.</li>
+      <li>A level opens drawn much sooner: its models are no longer checked against one another as if they were one model.</li>
+      <li>Everything written for Roblox is also written as a script that builds it (name.build.luau): run in Studio&#39;s command bar, or by an agent&#39;s tool that runs Luau in Studio, it makes the same parts, lights and door scripts in the open place, with no file to drag in.</li>
+      <li>A level on land also saves its land&#39;s script by itself (name.land.luau): run once in Studio, by hand or by a tool that runs Luau there, it makes the terrain in the place for keeps.</li>
+      <li>Opening what Create has just made no longer holds the window while the file is read.</li>
+      <li>A person is a fifth of the triangles: every skin of one body is made to one fineness.</li>
+      <li>Things to hold: Create has &quot;Start something to hold&quot;. A sword, greatsword, dagger, axe, hammer, mace, spear, staff, pickaxe, shield, bow or torch is made as Roblox parts, with its grip marked. The agent makes one at a length and in the colours asked.</li>
+      <li>Land: a ground can be hills, with places levelled for buildings, paths, and water with a shore. Everything in the level stands on the ground under it. Roblox is given a script that makes the land of terrain; Godot a mesh and a shape to stand on. Create has &quot;Village in the hills&quot;.</li>
+      <li>Ready motions keep off the floor: the jump&#39;s toes, the fall&#39;s legs and a four-legged run, jump, bite and fall no longer pass through the ground.</li>
+      <li>Skin follows the right bone: a sculpted body&#39;s skin is bound by the lump each point belongs to, so the inside of one leg no longer follows the other and an armpit folds over a width.</li>
+      <li>Creatures: Create has &quot;Start a creature&quot;. A person (dressed), a brute, a beast, a pet or a dragon is made with a skeleton to measure, one skin along its bones, eyes, horns and fangs, and every motion its kind knows; a dragon&#39;s wings beat. The agent makes one heavier, starved, horned, taller or in other colours.</li>
+      <li>A pattern laid by the metre: a wall, floor or road built of many pieces is one run of brick at one size. Buildings use it.</li>
+      <li>Doors open: a door made by the building kit goes to Roblox with a prompt and a script that swings it about its hinge. Any part can be given a hinge.</li>
+      <li>The village level is furnished: a barrel or a crate by each door, benches, a market stall, a cart and a fountain.</li>
+      <li>Props: Create has &quot;Start a prop&quot;. A barrel, crate, chest, bench, table and chairs, bed, shelves, stool, well, market stall, cart, fence, signpost, campfire, ladder, fountain or street lamp is made into the project as Roblox parts all through. The agent makes one from a word, and a fence, bench or ladder at the length asked.</li>
       <li>Hangs: when the window is held for a long moment, the log now says where in Spire it was held.</li>
       <li>Debugger: stepping at a program that has hung no longer freezes the window; Stop can always be pressed.</li>
       <li>Models: the agent is now told more of what is wrong with what it built, each with the number to change: two differently painted faces in one plane that will flicker, a part pasted and never moved, a left and right that are nearly a pair and not quite, a model built beside its own origin, and in motion a bone that snaps round in one frame, skin torn into a sheet, a part driven under the ground.</li>
