@@ -27,8 +27,17 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (0cdc829d), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (edcedffe), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Called over a television or somebody talking quietly across the room, Iona a little more often takes just your request, and what she takes ends when you stop. It helps only with talk well under your voice; with somebody nearly as loud as you she is still not reliable.</li>
+      <li>&quot;Iona, what time is it&quot; said in one breath is now understood when her name&#39;s sound is caught: her hearing writes it &quot;I own a what time is it&quot;, and those first words are taken as her name instead of as part of the question.</li>
+      <li>&quot;Iona, open the terminal&quot; said in one breath is now understood: her hearing writes it &quot;Iona opened the terminal&quot;, and &quot;opened the&#226;€&#166;&quot; at the start of a request is read as the order it was.</li>
+      <li>The log no longer notes the display holding a frame back for a millisecond or two.</li>
+      <li>Two log errors that were nobody&#39;s fault are gone: the pointer&#39;s place being refused while a Windows prompt has the screen, and a message sent to a notice that had just closed.</li>
+      <li>A picture&#39;s tab no longer asks the disk for the picture&#39;s size at every frame.</li>
+      <li>The settings file is looked at four times a second instead of at every frame drawn. A switch you move still takes at once, and so does saving the file in Spire.</li>
+      <li>A stop of desktop control pressed in another Spire window now shows in this window&#39;s status bar within two seconds, whether or not this window has desktop control on.</li>
+      <li>A pause of up to half a second while the window was being drawn is gone: the status bar no longer opens a file at every frame to see whether desktop control was stopped.</li>
       <li>Iona is no longer called by &quot;I own a&#226;€&#166;&quot; said in the middle of a sentence. The last build&#39;s narrower timing did not reliably stop it; her hearing of the words now does.</li>
       <li>Quiet talk or a television in the background is less often carried into what Iona takes as your request.</li>
       <li>Iona is no longer called by &quot;I own a&#226;€&#166;&quot; said in the middle of a sentence, which the last build&#39;s sharper hearing of her name had let back in.</li>
