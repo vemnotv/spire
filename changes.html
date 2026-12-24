@@ -27,8 +27,27 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (fe8f0220), published 23 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (b0d6514d), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>When a tool the agent uses fails, the log says what kind of failure it was.</li>
+      <li>/help names every effort level.</li>
+      <li>A reopened chat on Claude Code, Codex or another agent says it carries on from where it was.</li>
+      <li>A past conversation that cannot be opened is named by its title, with what to do about it.</li>
+      <li>A terminal profile that names no shell on this machine now says so on the status bar.</li>
+      <li>A message about work that failed stays on the status bar for three minutes, not twenty seconds.</li>
+      <li>Screen readers are told what has the keyboard: the editor, each panel and each picker now has a name and a kind, where before only &quot;the window&quot; was announced.</li>
+      <li>Iona catches her name more often when it is said by itself: in measurement on ten voices, about 86 times in 100, up from about 58.</li>
+      <li>spire --doctor --iona runs Iona&#39;s check of her voice, name and hearing from a terminal.</li>
+      <li>A worker&#39;s answer that arrives while Codex is still working is handed to Codex straight away, as it is to Claude Code.</li>
+      <li>Say or type &quot;check yourself&quot; to Iona and she tests her own voice, the catching of her name, her hearing and the microphone without making a sound, then writes what is right and what is not on her card.</li>
+      <li>/crew lists who the chat&#39;s model can hand work to in this conversation: Claude Code, Codex, the agents installed here, your servers.</li>
+      <li>/compact in a chat Codex leads now has Codex summarise its own conversation. Before, it only said Codex looks after that itself.</li>
+      <li>A chat Codex leads is now offered this machine&#39;s workers, as Claude Code&#39;s chats are.</li>
+      <li>When nobody is signed in to Codex, a button under the note opens Codex&#39;s own sign-in in the browser and asks the question again once it is done. No terminal needed.</li>
+      <li>When Codex reaches its login&#39;s limit, a button under the note hands the conversation to the model on this machine, as it already did for Claude Code.</li>
+      <li>Settings, Agent: &quot;Let other models hand work to Codex and other agents&quot; turns this off.</li>
+      <li>A worker on Codex carries on in the same Codex thread when it is given its next task.</li>
+      <li>A model leading a chat can hand a task to Codex, or to any agent installed here (Cursor, OpenCode, Gemini and the rest), as one of its workers, the way it already could to Claude Code. Each works by itself in its own copy of the project and its answer comes back to the lead.</li>
       <li>The first save of a new conversation no longer pauses the window on a slow disk.</li>
       <li>The start page no longer pauses the window to read the list of recent projects.</li>
       <li>Files another agent changes show in the tree and the open tabs when its turn ends.</li>
