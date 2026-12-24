@@ -27,8 +27,17 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (8f7162c8), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (222a5fa6), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>After a crash, Spire says at its next start why it stopped when its own log knows and Windows recorded nothing: out of memory, with what the machine had left, or a fault and where.</li>
+      <li>The low-memory warning names the two programs holding the most memory, and is shown as a notice when Spire is not the window in front.</li>
+      <li>The window no longer waits on the disk to write a line of its log.</li>
+      <li>spire.log says when the machine itself runs short of memory, and when it has room again.</li>
+      <li>A crash inside a graphics driver or another library now leaves a line in spire.log saying what it was and where.</li>
+      <li>When the machine is nearly out of memory, the status bar says so before programs begin to stop.</li>
+      <li>Saving a conversation no longer builds the whole file in memory before writing it.</li>
+      <li>A long conversation you reopen and only read is no longer written back whole.</li>
+      <li>A long conversation is no longer copied and written out whole at the end of every turn: only what changed is written.</li>
       <li>Calling Iona by name no longer stalls the window while tools she never uses look through the project&#39;s folders.</li>
       <li>Teaching Iona your voice no longer leaves you waiting after you have read to her: what she needs to keep a voice is loaded while she listens. On a busy computer the wait had been long enough that she gave the lesson up.</li>
       <li>If Iona begins a lesson in your voice and it does not finish, she says so after 45 seconds and can be asked again.</li>
