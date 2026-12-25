@@ -27,8 +27,17 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (222a5fa6), published 24 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (5e6916a5), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>The first turn with Claude Code no longer stalls the window while its settings file is written.</li>
+      <li>Clicking a workspace tab no longer stalls the window while the list of workspaces is saved.</li>
+      <li>A film made in Spire can have sound: ask for a film of a model with a sound and it lasts as long as the sound, and its tab has Play, which plays the sound and begins the pictures again with it.</li>
+      <li>A scene of spoken lines opened in Spire lists who says what and when.</li>
+      <li>The agent can now say written lines aloud in the ten voices made on this computer: a scene as &quot;MARA: I told you. [beat] Twice.&quot; becomes a .wav, with its captions (.srt), when each line and word is said, the shapes of the mouth, and the same as a Luau module for Roblox. Directions in brackets set pauses, pace and loudness; one the voice cannot act, such as [laughs], is left as a pause and named. It needs Iona&#39;s voice to have been turned on once.</li>
+      <li>An agent that speaks MCP, such as Claude Code, takes the same as tools: `claude mcp add spire -- &lt;path&gt;\Spire.exe --control mcp`.</li>
+      <li>Your own agent in a terminal, or a script, can now use the Spire window: turn on &quot;Let programs on this computer drive Spire&quot; in Settings, Connections, then `Spire.exe --control say &quot;...&quot; --wait` puts a question to the conversation and prints the answer. It can also read the conversation, stop a turn, and open or begin one. Off unless you turn it on, this computer only, and it cannot change what the agent is allowed to do.</li>
+      <li>New setting &quot;Claude makes room at&quot; (Settings, Models, under Accounts): how much of a long conversation Claude Code holds before it summarises. Left alone, a million-token model holds about 590,000 tokens first, which is what your log shows: three summaries in one evening, four minutes each, and every step in between sending all of it again. Choosing 200,000 to 500,000 makes each summary sooner and shorter and each step cost less of your plan; less early detail is kept word for word. Nothing changes until you choose.</li>
+      <li>A question is no longer refused with &quot;Claude Code could not be started&quot; when it falls in the second Claude Code is replacing its own program to update itself (this happened to you on 24 Dec at 20:12): Spire waits up to five seconds for the program to be back. The same for Codex.</li>
       <li>After a crash, Spire says at its next start why it stopped when its own log knows and Windows recorded nothing: out of memory, with what the machine had left, or a fault and where.</li>
       <li>The low-memory warning names the two programs holding the most memory, and is shown as a notice when Spire is not the window in front.</li>
       <li>The window no longer waits on the disk to write a line of its log.</li>
