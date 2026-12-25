@@ -27,8 +27,13 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (f2662450), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (057f227d), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Two more backgrounds. Embers: sparks rising off a fire below the window, yellow as they leave it and red as they give out, each with a tail where it has just been. Currents: threads carried on slow water that bends round wandering eddies, long in the fast water and short in the slack. Settings, Look, Scene.</li>
+      <li>A terminal whose window lost the keyboard and got it back is told so. The program in it used to hear only that the keyboard had left, and believed itself out of focus while every key went to it.</li>
+      <li>Starting a turn no longer waits on a busy disk on the window&#39;s own thread: the file a new conversation is kept in is made ready ahead of time, and the look at what kinds of files the project holds is made behind the window. On a busy disk the two held the window for 1.8 and 1.9 seconds.</li>
+      <li>The arc that turns beside a working agent turns by itself. It used to have the panel and the whole window round it drawn again at every frame for as long as a turn ran.</li>
+      <li>Spire in front of you no longer builds its whole window again for every frame of the background. With &quot;every frame the display offers&quot; on a 240 Hz display, as yours is set, the window&#39;s own thread ran at a whole processor (0.99) for as long as Spire was in front, working or not; it now runs at about a third of one, and a frame takes under a millisecond where it took three. The background is drawn by itself; the rest of the window is drawn again only when something in it changes.</li>
       <li>Snowfall, a new background: snow on a still night. Most of it is fine and far off; the flakes that drift close are six-armed crystals that turn as they fall, and the whole fall leans on one wind that comes, holds and passes. It parts round the pointer like the others and follows the same pace, strength and density. Settings, Look, Scene.</li>
       <li>Typing in the settings search no longer asks Windows for its list of microphones at every letter.</li>
       <li>spire.log now names each place where the window&#39;s own thread still touches the disk (&quot;disk on the window&#39;s thread: ... at file:line&quot;), once per place, so the ones left are found from a single run.</li>
