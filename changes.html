@@ -27,8 +27,10 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (057f227d), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (1e93371a), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Settings are found by what other editors call them. Autocomplete, sticky scroll, error lens, git blame, inlay hints, format on save, hot exit, theme, dark mode, context window, memory, particles and more each find the setting Spire names by what it does.</li>
+      <li>Auto save has its name, and a command. It has been in Spire all along, under Settings, Editor, as &quot;Save files automatically&quot;, where a search for autosave found nothing and somebody concluded there was none. It is &quot;Auto save&quot; now; autosave, auto save and auto-save all find it; and the command palette has &quot;File: Toggle Auto Save&quot;, which turns on saving a moment after you stop typing, and turns it off whichever way it was on.</li>
       <li>Two more backgrounds. Embers: sparks rising off a fire below the window, yellow as they leave it and red as they give out, each with a tail where it has just been. Currents: threads carried on slow water that bends round wandering eddies, long in the fast water and short in the slack. Settings, Look, Scene.</li>
       <li>A terminal whose window lost the keyboard and got it back is told so. The program in it used to hear only that the keyboard had left, and believed itself out of focus while every key went to it.</li>
       <li>Starting a turn no longer waits on a busy disk on the window&#39;s own thread: the file a new conversation is kept in is made ready ahead of time, and the look at what kinds of files the project holds is made behind the window. On a busy disk the two held the window for 1.8 and 1.9 seconds.</li>
