@@ -27,8 +27,10 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (44da8b8d), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (c96273ff), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Screen readers and other programs that read Spire&#39;s window are handed the whole window at every frame. For the same reason they were handed an empty one at most frames.</li>
+      <li>The window can be moved, made small and closed again while the background moves. Since the build that kept the window beside its background, a press on the title bar or on its three buttons did nothing unless it landed in the one frame a second that drew the window afresh: with a moving background the window could not be dragged by its bar, maximised, minimised or closed by its cross. With the background off or still it worked, which is why it was not seen at once. If your window would not close, this is why, and it is mended.</li>
       <li>The log&#39;s account of memory says what the largest pieces hold, by a look into each: pictures read out, nothing at all, or neither.</li>
       <li>&quot;No test suite this recognises&quot; is said once of a project each time Spire runs, with how to give it a check, where it was said under every answer that changed a file.</li>
       <li>A capture under a step is drawn whole. It was laid out by the width of its card and came out taller than the card, so its last lines were cut off.</li>
