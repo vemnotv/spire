@@ -27,8 +27,9 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (c96273ff), published 25 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (4d1e9dce), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Spire looks for a newer build every hour, where it looked every six. A build that mends a fault reaches you within the hour, and the one offered in the status bar is never more than an hour old.</li>
       <li>Screen readers and other programs that read Spire&#39;s window are handed the whole window at every frame. For the same reason they were handed an empty one at most frames.</li>
       <li>The window can be moved, made small and closed again while the background moves. Since the build that kept the window beside its background, a press on the title bar or on its three buttons did nothing unless it landed in the one frame a second that drew the window afresh: with a moving background the window could not be dragged by its bar, maximised, minimised or closed by its cross. With the background off or still it worked, which is why it was not seen at once. If your window would not close, this is why, and it is mended.</li>
       <li>The log&#39;s account of memory says what the largest pieces hold, by a look into each: pictures read out, nothing at all, or neither.</li>
