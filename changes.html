@@ -27,8 +27,10 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (fc246b3d), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (e6681c6a), published 27 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A worker on OpenCode or another agent that is asked to change nothing is told that no command may run, and to read with its own tools. It had been told it could run commands that only read, had each one refused, and spent its task asking.</li>
+      <li>One restart reaches the newest build. When you press to update, Spire asks once more for what is published and installs that, where two builds out since its last look took two restarts.</li>
       <li>Files dragged from File Explorer onto Spire&#39;s file tree are copied into the project: into the folder they are dropped on, beside the file they are dropped on, or to the top when dropped on the project&#39;s name. Each lands under a free name, so nothing of yours is written over, and the originals stay where they were.</li>
       <li>&quot;This machine is nearly out of memory&quot; is no longer repeated. A machine sitting at the line was told every time a program took and gave back a little memory. It now stays quiet until there is half as much room again, and the notice over other windows is shown once an hour at most.</li>
       <li>Each kind of notification can be turned off by itself. Settings has a Notifications section with a switch each for: the agent finished, the agent needs you, a turn was stopped, and memory is nearly out. Turning one off also stops its push to your phone.</li>
