@@ -27,8 +27,11 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (3b26c4a9), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (fc246b3d), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>Files dragged from File Explorer onto Spire&#39;s file tree are copied into the project: into the folder they are dropped on, beside the file they are dropped on, or to the top when dropped on the project&#39;s name. Each lands under a free name, so nothing of yours is written over, and the originals stay where they were.</li>
+      <li>&quot;This machine is nearly out of memory&quot; is no longer repeated. A machine sitting at the line was told every time a program took and gave back a little memory. It now stays quiet until there is half as much room again, and the notice over other windows is shown once an hour at most.</li>
+      <li>Each kind of notification can be turned off by itself. Settings has a Notifications section with a switch each for: the agent finished, the agent needs you, a turn was stopped, and memory is nearly out. Turning one off also stops its push to your phone.</li>
       <li>Claude&#39;s newest version is offered even where an older Claude Code names an earlier one as its newest: a picker that stopped at Opus 5.5 now has Opus 5.6.</li>
       <li>A context view: the gauge in the chat&#39;s header opens it over the conversation. It says how full the model&#39;s window is, how much of the last prompt came from the cache, what fills it by kind (the agent&#39;s own setup, your questions, its answers and reasoning, commands, files read, edits, other agents, pictures) and what each reply added. It works for Claude Code, Codex and OpenCode conversations as well as Spire&#39;s own; the whole is the agent&#39;s own count and the parts are told from what was drawn.</li>
       <li>The model picker opens without a pause on a busy disk: the list of models Claude Code and Codex offer was written to its file while the window waited.</li>
