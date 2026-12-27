@@ -27,8 +27,9 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (e6681c6a), published 27 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (93e264d2), published 27 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A press on a message you sent always does something. Where the conversation could not be taken back to before it (one reopened after a restart, or a message refused before a point was marked), the press did nothing; now the message goes into the box to change and send as a new question.</li>
       <li>A worker on OpenCode or another agent that is asked to change nothing is told that no command may run, and to read with its own tools. It had been told it could run commands that only read, had each one refused, and spent its task asking.</li>
       <li>One restart reaches the newest build. When you press to update, Spire asks once more for what is published and installs that, where two builds out since its last look took two restarts.</li>
       <li>Files dragged from File Explorer onto Spire&#39;s file tree are copied into the project: into the folder they are dropped on, beside the file they are dropped on, or to the top when dropped on the project&#39;s name. Each lands under a free name, so nothing of yours is written over, and the originals stay where they were.</li>
