@@ -27,8 +27,13 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (1f4f9094), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (85f9b42d), published 26 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>The model picker opens without a pause on a busy disk: the list of models Claude Code and Codex offer was written to its file while the window waited.</li>
+      <li>On a machine with no model yet, the first card offers OpenCode, and any other agent found, beside Claude Code and Codex, where it had offered only a download.</li>
+      <li>The chip under the chat says which of an agent&#39;s models answers, as in &quot;OpenCode &#194;&#183; Big Pickle&quot;.</li>
+      <li>OpenCode&#39;s models are in the model picker as soon as it opens: every model it offers under its row, the free ones from its own cloud marked free, each with how much it reads at once. One click chooses OpenCode and that model. Before, its row said only &quot;OpenCode&quot; until a question had been asked of it. A long list is folded to the free ones first, with a row that opens the rest.</li>
+      <li>OpenCode is found wherever it is installed. Spire looked only in the folders of the path it was started with, so an OpenCode installed while Spire was open, or before Spire restarted itself for an update, or by OpenCode&#39;s own script, was not offered at all. Spire now also looks where Windows holds the path today and in the folders npm, Bun, pnpm, Scoop, winget, Chocolatey and Volta install to. Claude Code and Codex are found the same way.</li>
       <li>Files opened from the git panel, from the agent&#39;s answers, from a link and from outside Spire are read behind the window too.</li>
       <li>A video wallpaper is opened once at a start. It was opened a second time half a minute in when the window had been measured a few pixels short at first, which held twice the decoder&#39;s memory for a moment and restarted the video.</li>
       <li>Searching Settings stays quick on the first letter: the first sixty matches are drawn and the rest counted. And searching for a key such as ctrl-, finds that key again, where it had been finding every key held with ctrl.</li>
