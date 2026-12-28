@@ -27,8 +27,10 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (93e264d2), published 27 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (49531f5a), published 28 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A task handed on with no worker named goes to another worker when the model on this machine cannot be loaded. It was refused, with Codex or OpenCode standing ready.</li>
+      <li>Conversations you had with Claude Code in a terminal are in Spire&#39;s history. The history list has a section, &quot;From Claude Code in this folder&quot;, for the ones had in the project&#39;s folder; a press reads one in and the next question goes on in Claude Code&#39;s own session, so none of it is lost. Long tool output is shortened in the transcript only. /resume lists and takes them up by number. Close the conversation in the terminal first, so two programs do not write to one session.</li>
       <li>A press on a message you sent always does something. Where the conversation could not be taken back to before it (one reopened after a restart, or a message refused before a point was marked), the press did nothing; now the message goes into the box to change and send as a new question.</li>
       <li>A worker on OpenCode or another agent that is asked to change nothing is told that no command may run, and to read with its own tools. It had been told it could run commands that only read, had each one refused, and spent its task asking.</li>
       <li>One restart reaches the newest build. When you press to update, Spire asks once more for what is published and installs that, where two builds out since its last look took two restarts.</li>
