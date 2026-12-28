@@ -27,8 +27,18 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (49531f5a), published 28 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (cf049552), published 28 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A tooltip goes away when its button is pressed, and the buttons of the Create cards stand in line.</li>
+      <li>A second question asked while no model answers no longer takes the first one&#39;s place.</li>
+      <li>A small window keeps its minimise, maximise and close buttons.</li>
+      <li>The title bar leaves room to take hold of the window at every size.</li>
+      <li>Quiet text is readable: the grey of 250 places was half as strong as it has to be.</li>
+      <li>Each project tab keeps its own Claude account, also after it is closed and opened again.</li>
+      <li>Agents page: every chat and its workers in one place, each with its own Stop.</li>
+      <li>A worker that is refused or falls silent says so. One could look busy for ever.</li>
+      <li>Stop ends the answer and leaves the workers at work. One press stops them all.</li>
+      <li>A new first page: it asks what you want to make, and what you type goes straight to the agent. The commands stand under it in two columns.</li>
       <li>A task handed on with no worker named goes to another worker when the model on this machine cannot be loaded. It was refused, with Codex or OpenCode standing ready.</li>
       <li>Conversations you had with Claude Code in a terminal are in Spire&#39;s history. The history list has a section, &quot;From Claude Code in this folder&quot;, for the ones had in the project&#39;s folder; a press reads one in and the next question goes on in Claude Code&#39;s own session, so none of it is lost. Long tool output is shortened in the transcript only. /resume lists and takes them up by number. Close the conversation in the terminal first, so two programs do not write to one session.</li>
       <li>A press on a message you sent always does something. Where the conversation could not be taken back to before it (one reopened after a restart, or a message refused before a point was marked), the press did nothing; now the message goes into the box to change and send as a new question.</li>
