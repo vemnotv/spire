@@ -27,8 +27,14 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (aa295e98), published 30 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (e66b2086), published 30 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>`/rounds` stop at a limit -- the next round used to begin on the account at its limit, and a message waiting in the chat was lost.</li>
+      <li>A chat taken up from the history keeps its session -- an older copy of it under your other account used to make it begin again from a summary, while its own conversation lay untouched beside it.</li>
+      <li>Questions waiting in line are held at the limit -- they used to be spent one after the other on an account that answers none. They follow once the question above has its answer, at Codex&#39;s limit too, and whichever way you change the account.</li>
+      <li>Moving a chat between two accounts and back keeps all that was said -- the older copy used to be taken for another conversation, and the chat went on with no memory of what came before.</li>
+      <li>An account at its limit says so before you ask -- the chat shows until when, and offers your other account in one press, on the page of a new chat too. Spire never changes the account by itself.</li>
+      <li>A chat goes on under the Claude account you pick -- type `/account` in it, or press &quot;Go on as ...&quot; where an account is at its limit: the whole conversation comes along, and the question the limit took is asked again by itself. The settings said one account and an older chat went on with the one it was begun with; now each chat says whose it is.</li>
       <li>A helper taken up again is what it was made -- one made to change files and given its next task without that word was told it could only read, and did nothing. The answer now says which it is.</li>
       <li>A helper that waits out a provider&#39;s limit is no longer ended on the minute the limit lifts -- asked a few seconds early, the provider named the same minute again and Spire read it as tomorrow; three helpers were ended so, fifteen seconds before the provider answered. A time only just past is asked again in a minute.</li>
       <li>A commit made in the same breath as its add is read for secrets too -- `git add . &amp;&amp; git commit` was read before the add had happened, so a key in a new file went through unseen. Spire now asks git what those adds would take, on a copy, and leaves your repository exactly as it was.</li>
