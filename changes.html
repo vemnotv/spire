@@ -27,8 +27,13 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (e66b2086), published 30 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (da4dc68d), published 31 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>A chat set to Works alone can start a team job -- on seats that cost nothing, without a card; its answer names who is asked, and who was left out because they cost money.</li>
+      <li>The team works from a command line too -- `spire --team start` shares a job among your providers, `look`, `answers`, `pause` and `stop` follow it, and Spire&#39;s window shows the same job at work, whoever began it.</li>
+      <li>One board for a project&#39;s agents -- who is at what, and which files it may touch: no two hold work on the same file, and &quot;done&quot; counts once another agent has checked it.</li>
+      <li>Your agents hear each other while they work -- every chat of a project, and every worker it starts, has a place in one room: they ask, answer, share what they found and hand work over there, and you see who said what.</li>
+      <li>A question typed on the start card is answered with Claude Code chosen too -- it used to close Spire, on the first question of the day.</li>
       <li>`/rounds` stop at a limit -- the next round used to begin on the account at its limit, and a message waiting in the chat was lost.</li>
       <li>A chat taken up from the history keeps its session -- an older copy of it under your other account used to make it begin again from a summary, while its own conversation lay untouched beside it.</li>
       <li>Questions waiting in line are held at the limit -- they used to be spent one after the other on an account that answers none. They follow once the question above has its answer, at Codex&#39;s limit too, and whichever way you change the account.</li>
