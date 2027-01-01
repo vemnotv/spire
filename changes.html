@@ -27,8 +27,28 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1 class="short">Release notes.</h1>
-    <p class="lede">The current build is Spire 0.1.0 (da4dc68d), published 31 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
+    <p class="lede">The current build is Spire 0.1.0 (6453f775), published 31 December 2026. An installed Spire fetches a new build by itself, checks its signature, and offers it in the status bar. Newest first.</p>
     <ul class="changes">
+      <li>When a model on your machine stops by itself, the chat says why -- however long that takes to notice, in place of advice to check an address.</li>
+      <li>An agent that changes two files at once hears what is wrong in both -- it used to go on after the first one&#39;s errors; and an edit that breaks nothing no longer waits a second for a language server that has answered. An error its next edit leaves standing is told again, and not passed over because the server said it before.</li>
+      <li>A level you lower holds at once -- what Claude Code had running at the higher one is ended, and named.</li>
+      <li>A question your agent never got is not lost -- stopped or refused before it was read, it is told with your next one.</li>
+      <li>A conversation stays with who had it -- one you had with a model on this machine is not sent to a provider you only picked afterwards; /plan and /goal typed while a conversation loads are for that conversation.</li>
+      <li>Closing the window asks before work ends -- a turn under way, helpers and a server left running are named, in one question with your unsaved files.</li>
+      <li>An answer belongs to your question -- what Claude Code says by itself of work that finished is no longer read as the answer to what you asked in the same moment.</li>
+      <li>Work your agent left running goes on when you write to it -- Claude Code is told another model, effort or folder while its helpers work; it used to be ended with all of them.</li>
+      <li>Nothing that runs behind a chat ends with a wrong press -- another conversation, or a new one, opens beside it; closing the chat asks first and names what would end, and so does the question before an update.</li>
+      <li>A command left running reports to the chat that began it -- you hear how it ended wherever you are, and no other conversation&#39;s model is told what it printed.</li>
+      <li>What you type while your chats come back is asked of them -- a question sent before the conversation is on screen waits for it, with the files put with it; it used to be lost.</li>
+      <li>Your chats come back ready to go on -- after a restart or an update each is answered by who answered it, Claude Code, Codex, another agent or a provider, with nothing to choose again; a new chat begins with who answers the one beside it.</li>
+      <li>Each chat keeps its own model -- one picked in a tab reaches no other chat, and neither does an effort or a level; a conversation comes back with what was chosen at it, after a restart too.</li>
+      <li>The preview waits for nothing that is there -- a page whose arrival the browser never told is asked itself, and one with a slowly drawn canvas is shown as soon as it is drawn.</li>
+      <li>You say who does what in a team job -- who takes part and who gets nothing of it, a task meant for one model alone, who checks it and how hard it is thought about.</li>
+      <li>Your agent runs what it wrote -- it starts a file or a command in your window, reads what it prints and stops it, by the rules a command has.</li>
+      <li>Run your code from inside Spire -- Run, Stop and Again over the file in front, with nothing to set up: Python, JavaScript and TypeScript, Rust, Go, C, C++, C#, Java, Kotlin, Lua and Luau, Ruby, PHP, PowerShell and more, and a page in the preview. &quot;Run with...&quot; keeps a file&#39;s arguments, variables and folder, and a program this machine lacks is one press away.</li>
+      <li>Your Claude plan&#39;s usage as the web page counts it -- the week, and a model&#39;s own week, for each sign-in: how full, when it begins again, what it comes to at this pace, and what filled it on this machine. Claude Code itself is asked, and the fullest stands in the head of the Agents page.</li>
+      <li>Your friends&#39; Spires in one room with yours -- /room shares a project and copies an invitation; whoever comes with it is let in by you. Every Claude, helper and agent of everybody then hears the others while they work, sees who is at which task, asks, answers and hands work over. Encrypted from end to end, no account, no limit of people or agents.</li>
+      <li>A new Agents page -- one line says how many agents are at work and what they have used, with your plans&#39; limits right under it. Then what each of them is at now, and below that what was accomplished, by day: what came of it, who did it, how long it took. No tabs, no drop-downs, no list of helpers that have ended. Press the number for everybody by name with what they have read and written, press one to read along and write to it, or write to all of them at once.</li>
       <li>A chat set to Works alone can start a team job -- on seats that cost nothing, without a card; its answer names who is asked, and who was left out because they cost money.</li>
       <li>The team works from a command line too -- `spire --team start` shares a job among your providers, `look`, `answers`, `pause` and `stop` follow it, and Spire&#39;s window shows the same job at work, whoever began it.</li>
       <li>One board for a project&#39;s agents -- who is at what, and which files it may touch: no two hold work on the same file, and &quot;done&quot; counts once another agent has checked it.</li>
